@@ -1,0 +1,40 @@
+export const SITE_URL = "https://icepath.ai";
+// Static build-time constant: Next.js prerendering forbids `new Date()`
+// in server components, so the footer year is set here and bumped
+// when the site is rebuilt in a new year.
+export const COPYRIGHT_YEAR = 2026;export const APP_URL = "https://icepath.app";
+export const ANALYZER_URL = "https://icepath.app/analyze";
+export const TAGLINE = "BUILD WHAT'S NEXT.";
+export const SUPPORTING_COPY =
+  "Understand your online visibility, uncover growth opportunities, and make smarter decisions with AI-powered business intelligence.";
+
+export type NavLink = { label: string; href: string; external?: boolean };
+
+export const NAV_LINKS: NavLink[] = [
+  { label: "Product", href: "/intelligence" },
+  { label: "How It Works", href: "/#how-it-works" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Resources", href: "/resources" },
+  { label: "About", href: "/about" },
+];
+
+export const FOOTER_PRODUCT_LINKS: NavLink[] = [
+  { label: "Icepath Intelligence", href: "/intelligence" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "Run Your Free Audit", href: "/audit" },
+  { label: "Sign In", href: APP_URL, external: true },
+];
+
+export const FOOTER_COMPANY_LINKS: NavLink[] = [
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+];
+
+export const FOOTER_RESOURCE_LINKS: NavLink[] = [
+  { label: "Resource Center", href: "/resources" },
+  { label: "Search Visibility Guides", href: "/resources" },
+  { label: "AI Discovery Guides", href: "/resources" },
+  { label: "Website Optimization", href: "/resources" },
+];

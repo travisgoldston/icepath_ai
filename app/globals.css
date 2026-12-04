@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@theme {
+  /* Icepath brand tokens. White/frost backgrounds, navy typography,
+     restrained ice-blue accents. Blue gradients used sparingly. */
+  --color-brand: #68b0e8;
+  --color-glacier: #2e7fc2;
+  --color-bright: #398dd6;
+  --color-navy: #102b49;
+  --color-deep: #173d63;
+  --color-water: #0e3a5d;
+  --color-ink: #101a24;
+  --color-charcoal: #182433;
+  --color-frost: #eaf4fc;
+  --color-mist: #d9eaf7;
+  --color-paper: #f7fafc;
+  --color-line: #e3ebf3;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-mist);
+  color: var(--color-navy);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-glacier);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@keyframes icepath-progress {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.animate-icepath-progress {
+  animation: icepath-progress 1.4s ease-in-out infinite;
+}
