@@ -4,20 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import LogoMark from "./LogoMark";
 import { AuditCta } from "./ui";
 import { APP_URL, NAV_LINKS } from "@/lib/site";
 
 export function LogoLockup({ dark = false }: { dark?: boolean }) {
   return (
     <span className="inline-flex items-center gap-2.5">
-      <img
-        src="/logo-mark.png"
-        alt=""
-        aria-hidden="true"
-        width={73}
-        height={32}
-        className="h-8 w-auto shrink-0"
-      />
+      <LogoMark className="h-8 w-8 shrink-0" />
       <span
         className={`text-xl font-semibold tracking-tight lowercase ${dark ? "text-white" : "text-navy"}`}
       >

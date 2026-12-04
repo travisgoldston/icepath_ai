@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LogoLockup } from "./SiteHeader";
 import { Container } from "./ui";
 import {
   COPYRIGHT_YEAR,
@@ -54,13 +55,7 @@ export default function SiteFooter() {
       <Container className="py-16 sm:py-20">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <img
-              src="/logo-lockup.png"
-              alt="Icepath"
-              width={97}
-              height={64}
-              className="h-16 w-auto"
-            />
+            <LogoLockup dark />
             <p className="mt-4 text-sm font-semibold tracking-[0.18em] text-brand">
               {TAGLINE}
             </p>
