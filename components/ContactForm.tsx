@@ -2,6 +2,11 @@
 
 import { useState } from "react";
 import { CheckCircle2, Info } from "lucide-react";
+import {
+  buttonClasses,
+  fieldClassName,
+  FieldError,
+} from "./ui";
 
 type Fields = { name: string; email: string; company: string; message: string };
 type Errors = Partial<Record<keyof Fields, string>>;
@@ -38,7 +43,10 @@ export default function ContactForm() {
 
   if (done) {
     return (
-      <div className="rounded-2xl border border-line bg-white p-6 sm:p-8" role="status">
+      <div
+        className="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8"
+        role="status"
+      >
         <p className="flex items-start gap-3 text-base leading-relaxed text-navy">
           <CheckCircle2
             className="mt-0.5 h-5 w-5 shrink-0 text-glacier"
@@ -59,7 +67,7 @@ export default function ContactForm() {
             setFields({ name: "", email: "", company: "", message: "" });
             setErrors({});
           }}
-          className="mt-6 rounded-lg bg-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-deep"
+          className={buttonClasses("primary", "md", "mt-6")}
         >
           Write another message
         </button>
@@ -67,14 +75,11 @@ export default function ContactForm() {
     );
   }
 
-  const inputClass =
-    "mt-1.5 w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-glacier";
-
   return (
     <form
       onSubmit={submit}
       noValidate
-      className="rounded-2xl border border-line bg-white p-6 sm:p-8"
+      className="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8"
     >
       <p className="flex items-start gap-2.5 rounded-xl bg-frost p-4 text-sm leading-relaxed text-deep">
         <Info className="mt-0.5 h-4 w-4 shrink-0 text-glacier" aria-hidden="true" />
@@ -99,12 +104,10 @@ export default function ContactForm() {
             aria-invalid={errors.name ? true : undefined}
             aria-describedby={errors.name ? "contact-name-error" : undefined}
             placeholder="Your full name"
-            className={inputClass}
+            className={fieldClassName}
           />
           {errors.name ? (
-            <p id="contact-name-error" role="alert" className="mt-1.5 text-sm text-red-600">
-              {errors.name}
-            </p>
+            <FieldError id="contact-name-error">{errors.name}</FieldError>
           ) : null}
         </div>
 
@@ -122,19 +125,17 @@ export default function ContactForm() {
             aria-invalid={errors.email ? true : undefined}
             aria-describedby={errors.email ? "contact-email-error" : undefined}
             placeholder="you@yourbusiness.com"
-            className={inputClass}
+            className={fieldClassName}
           />
           {errors.email ? (
-            <p id="contact-email-error" role="alert" className="mt-1.5 text-sm text-red-600">
-              {errors.email}
-            </p>
+            <FieldError id="contact-email-error">{errors.email}</FieldError>
           ) : null}
         </div>
       </div>
 
       <div className="mt-5">
         <label htmlFor="contact-company" className="text-sm font-medium text-navy">
-          Company <span className="font-normal text-slate-500">(optional)</span>
+          Company <span className="font-normal text-muted">(optional)</span>
         </label>
         <input
           id="contact-company"
@@ -144,7 +145,7 @@ export default function ContactForm() {
           value={fields.company}
           onChange={(e) => set("company", e.target.value)}
           placeholder="Your business name"
-          className={inputClass}
+          className={fieldClassName}
         />
       </div>
 
@@ -161,18 +162,16 @@ export default function ContactForm() {
           aria-invalid={errors.message ? true : undefined}
           aria-describedby={errors.message ? "contact-message-error" : undefined}
           placeholder="What would you like to talk about?"
-          className={`${inputClass} resize-y`}
+          className={`${fieldClassName} resize-y`}
         />
         {errors.message ? (
-          <p id="contact-message-error" role="alert" className="mt-1.5 text-sm text-red-600">
-            {errors.message}
-          </p>
+          <FieldError id="contact-message-error">{errors.message}</FieldError>
         ) : null}
       </div>
 
       <button
         type="submit"
-        className="mt-6 w-full rounded-lg bg-navy px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-deep sm:w-auto"
+        className={buttonClasses("primary", "md", "mt-6 w-full sm:w-auto")}
       >
         Send message
       </button>

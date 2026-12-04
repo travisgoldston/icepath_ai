@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
-import { ArrowRight, Compass, Eye, HeartHandshake, Leaf } from "lucide-react";
+import {
+  ArrowRight,
+  Compass,
+  Eye,
+  HeartHandshake,
+  ShieldCheck,
+} from "lucide-react";
 import {
   Button,
-  Card,
   Container,
-  Eyebrow,
+  PageHero,
+  Section,
   SectionHeading,
 } from "@/components/ui";
 import { TAGLINE } from "@/lib/site";
@@ -39,137 +45,127 @@ const VALUES = [
     text: "Software earns its place by helping a real decision. Everything else is decoration.",
   },
   {
-    icon: Leaf,
+    icon: ShieldCheck,
     title: "Responsible technology",
     text: "AI results are reported with their limits attached. We would rather understate a result than overpromise one.",
+  },
+];
+
+const ROADMAP = [
+  {
+    title: "Icepath Intelligence — now",
+    status: "First product",
+    statusTone: "current" as const,
+    text: "Website health, search performance, competitor position, and AI visibility for small and midsize businesses. Start with the free audit; ongoing monitoring follows.",
+  },
+  {
+    title: "Business automation — later",
+    status: "Future direction",
+    statusTone: "future" as const,
+    text: "Practical automation built on the same measurement: follow up on what the data shows, not on hunches. Direction only — nothing is promised or dated.",
+  },
+  {
+    title: "Analytics — later",
+    status: "Future direction",
+    statusTone: "future" as const,
+    text: "Deeper reporting that connects visibility to business outcomes, built only after the measurement foundation is proven with real customers.",
   },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <section className="bg-paper">
-        <Container className="pt-14 pb-16 sm:pt-20 sm:pb-20">
-          <div className="mx-auto max-w-3xl text-center">
-            <Eyebrow>About Icepath</Eyebrow>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance text-navy sm:text-5xl">
-              A clearer path to what&apos;s next.
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-pretty text-slate-600">
+      <PageHero
+        eyebrow="About Icepath"
+        title="A clearer path to what's next."
+        description={
+          <>
+            <p>
               Icepath exists to make powerful technology more useful and
               accessible to the businesses that need it most.
             </p>
-            <p className="mt-4 text-lg leading-relaxed text-pretty text-slate-600">
+            <p className="mt-4">
               We believe better decisions begin with better information. Our
               goal is to build practical tools that help businesses
               understand their opportunities, take meaningful action, and
               grow with confidence.
             </p>
-            <p className="mt-6 text-sm font-semibold tracking-[0.18em] text-glacier">
-              {TAGLINE}
-            </p>
-          </div>
-        </Container>
-      </section>
+          </>
+        }
+        footnote={
+          <p className="text-sm font-semibold tracking-[0.18em] text-glacier">
+            {TAGLINE}
+          </p>
+        }
+      />
 
-      <section className="bg-white">
-        <Container className="py-16 sm:py-24">
+      <Section>
+        <SectionHeading
+          eyebrow="How we work"
+          title="Four commitments that shape everything we build."
+        />
+        <ul className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          {VALUES.map((v) => (
+            <li key={v.title} className="border-t border-line pt-6">
+              <v.icon className="h-6 w-6 text-glacier" aria-hidden="true" />
+              <h3 className="type-h3 mt-4 text-navy">{v.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-body">
+                {v.text}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section tone="paper" divided>
+        <div className="mx-auto max-w-3xl">
           <SectionHeading
-            eyebrow="How we work"
-            title="Four commitments that shape everything we build."
+            align="left"
+            eyebrow="Where we are headed"
+            title="One brand. Practical software, one product at a time."
           />
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {VALUES.map((v) => (
-              <li key={v.title}>
-                <Card className="h-full p-6">
-                  <span className="inline-flex rounded-xl bg-frost p-3">
-                    <v.icon className="h-6 w-6 text-glacier" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-4 font-semibold text-navy">{v.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {v.text}
+          <ul className="mt-10 divide-y divide-line border-t border-b border-line">
+            {ROADMAP.map((r) => (
+              <li
+                key={r.title}
+                className="flex flex-wrap items-baseline justify-between gap-2 py-6"
+              >
+                <div className="min-w-0">
+                  <h3 className="font-semibold text-navy">{r.title}</h3>
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-body">
+                    {r.text}
                   </p>
-                </Card>
+                </div>
+                <span
+                  className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase ${
+                    r.statusTone === "current"
+                      ? "bg-frost text-glacier"
+                      : "bg-white text-muted ring-1 ring-line"
+                  }`}
+                >
+                  {r.status}
+                </span>
               </li>
             ))}
           </ul>
-        </Container>
-      </section>
+          <p className="mt-6 text-sm leading-relaxed text-muted">
+            Icepath is the parent brand. Intelligence is the first product.
+            We expand when paying customers prove each step — not before.
+          </p>
+        </div>
+      </Section>
 
-      <section className="border-y border-line bg-paper">
-        <Container className="py-16 sm:py-24">
-          <div className="mx-auto max-w-3xl">
-            <SectionHeading
-              align="left"
-              eyebrow="Where we are headed"
-              title="One brand. Practical software, one product at a time."
-            />
-            <div className="mt-8 space-y-4">
-              <Card className="p-6">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-semibold text-navy">
-                    Icepath Intelligence — now
-                  </h3>
-                  <span className="rounded-full bg-frost px-2.5 py-1 text-[11px] font-semibold tracking-wide text-glacier uppercase">
-                    First product
-                  </span>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  Website health, search performance, competitor position,
-                  and AI visibility for small and midsize businesses. Start
-                  with the free audit; ongoing monitoring follows.
-                </p>
-              </Card>
-              <Card className="p-6">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-semibold text-navy">
-                    Business automation — later
-                  </h3>
-                  <span className="rounded-full bg-paper px-2.5 py-1 text-[11px] font-semibold tracking-wide text-slate-500 uppercase ring-1 ring-line">
-                    Future direction
-                  </span>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  Practical automation built on the same measurement: follow
-                  up on what the data shows, not on hunches. Direction only
-                  — nothing is promised or dated.
-                </p>
-              </Card>
-              <Card className="p-6">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="font-semibold text-navy">
-                    Analytics — later
-                  </h3>
-                  <span className="rounded-full bg-paper px-2.5 py-1 text-[11px] font-semibold tracking-wide text-slate-500 uppercase ring-1 ring-line">
-                    Future direction
-                  </span>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  Deeper reporting that connects visibility to business
-                  outcomes, built only after the measurement foundation is
-                  proven with real customers.
-                </p>
-              </Card>
-            </div>
-            <p className="mt-6 text-sm leading-relaxed text-slate-500">
-              Icepath is the parent brand. Intelligence is the first product.
-              We expand when paying customers prove each step — not before.
-            </p>
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-white pb-16 sm:pb-24">
-        <Container>
+      <section className="bg-white">
+        <Container className="pt-0 pb-20 sm:pb-28">
           <div className="overflow-hidden rounded-3xl bg-navy px-6 py-14 text-center sm:px-12">
-            <h2 className="mx-auto max-w-xl text-3xl font-semibold tracking-tight text-balance text-white sm:text-4xl">
+            <h2 className="type-h2 mx-auto max-w-xl text-balance text-white">
               See where your business stands.
             </h2>
-            <p className="mx-auto mt-4 max-w-xl leading-relaxed text-slate-300">
+            <p className="type-lead mx-auto mt-4 max-w-xl text-ondark">
               Start with a free audit. No credit card required.
             </p>
             <div className="mt-8">
-              <Button href="/audit" variant="light">
+              <Button href="/audit" variant="onDark">
                 Run Your Free Audit
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>

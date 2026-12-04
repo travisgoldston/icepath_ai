@@ -2,12 +2,18 @@
 
 import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
+import {
+  buttonClasses,
+  fieldClassName,
+  fieldDarkClassName,
+  FieldError,
+} from "./ui";
 
 /**
  * Waitlist demonstration. No backend exists: submitting shows an honest
  * demo state and no email address is collected or sent anywhere.
  */
-export default function WaitlistForm() {
+export default function WaitlistForm({ dark = false }: { dark?: boolean }) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
@@ -26,12 +32,20 @@ export default function WaitlistForm() {
   if (done) {
     return (
       <div
-        className="rounded-xl border border-line bg-paper p-4"
+        className={`rounded-xl p-4 ${
+          dark
+            ? "bg-white/5 ring-1 ring-inset ring-white/15"
+            : "border border-line bg-paper"
+        }`}
         role="status"
       >
-        <p className="flex items-start gap-2 text-sm leading-relaxed text-navy">
+        <p
+          className={`flex items-start gap-2 text-sm leading-relaxed ${
+            dark ? "text-white" : "text-navy"
+          }`}
+        >
           <CheckCircle2
-            className="mt-0.5 h-4 w-4 shrink-0 text-glacier"
+            className="mt-0.5 h-4 w-4 shrink-0 text-brand"
             aria-hidden="true"
           />
           <span>
@@ -49,7 +63,7 @@ export default function WaitlistForm() {
     <form onSubmit={submit} noValidate>
       <label
         htmlFor="waitlist-email"
-        className="text-sm font-medium text-navy"
+        className={`text-sm font-medium ${dark ? "text-white" : "text-navy"}`}
       >
         Business email
       </label>
@@ -63,20 +77,24 @@ export default function WaitlistForm() {
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? "waitlist-error" : undefined}
         placeholder="you@yourbusiness.com"
-        className="mt-1.5 w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-glacier"
+        className={dark ? fieldDarkClassName : fieldClassName}
       />
       {error ? (
-        <p id="waitlist-error" role="alert" className="mt-2 text-sm text-red-600">
-          {error}
-        </p>
+        <FieldError id="waitlist-error">{error}</FieldError>
       ) : null}
       <button
         type="submit"
-        className="mt-3 w-full rounded-lg bg-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-deep"
+        className={buttonClasses(
+          dark ? "onDark" : "primary",
+          "md",
+          "mt-3 w-full",
+        )}
       >
         Join the waitlist
       </button>
-      <p className="mt-2 text-xs leading-relaxed text-slate-500">
+      <p
+        className={`mt-2 text-xs leading-relaxed ${dark ? "text-ondark-muted" : "text-muted"}`}
+      >
         Demonstration only. No payment is collected and no account is
         created.
       </p>

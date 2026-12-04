@@ -11,7 +11,14 @@ import {
   Search,
 } from "lucide-react";
 import { BarList, Donut, TrendLine } from "./charts";
-import { Button, Card, SampleBadge } from "./ui";
+import {
+  Button,
+  Card,
+  FieldError,
+  SampleBadge,
+  buttonClasses,
+  fieldLargeClassName,
+} from "./ui";
 import { ANALYZER_URL } from "@/lib/site";
 import {
   AI_VISIBILITY,
@@ -115,22 +122,20 @@ export default function AuditFlow() {
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? "audit-error" : "audit-hint"}
             placeholder="yourbusiness.com"
-            className="flex-1 rounded-lg border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-slate-400 focus:border-glacier"
+            className={`flex-1 ${fieldLargeClassName}`}
           />
           <button
             type="submit"
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-6 py-3 text-sm font-semibold whitespace-nowrap text-white transition-colors hover:bg-deep"
+            className={buttonClasses("primary", "lg", "whitespace-nowrap")}
           >
             <Search className="h-4 w-4" aria-hidden="true" />
             Analyze My Website
           </button>
         </div>
         {error ? (
-          <p id="audit-error" role="alert" className="mt-2 text-sm text-red-600">
-            {error}
-          </p>
+          <FieldError id="audit-error">{error}</FieldError>
         ) : (
-          <p id="audit-hint" className="mt-2 text-sm text-slate-500">
+          <p id="audit-hint" className="mt-2 text-sm text-muted">
             This prototype demonstrates the audit experience with sample
             data. Nothing is fetched from your website.
           </p>
@@ -146,7 +151,7 @@ export default function AuditFlow() {
     );
     return (
       <div className="mx-auto max-w-xl" aria-live="polite">
-        <div className="rounded-2xl border border-line bg-white p-6 sm:p-8">
+        <div className="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8">
           <div
             className="h-2 overflow-hidden rounded-full bg-frost"
             role="progressbar"
@@ -163,14 +168,14 @@ export default function AuditFlow() {
           <p className="mt-5 text-center font-medium text-navy">
             {LOADING_STAGES[loadingStep]}
           </p>
-          <p className="mt-2 text-center text-sm text-slate-500">
+          <p className="mt-2 text-center text-sm text-muted">
             Demonstration for {hostname}. No live analysis is running.
           </p>
           <div className="mt-6 space-y-2.5" aria-hidden="true">
             {LOADING_STAGES.map((s, i) => (
               <p
                 key={s}
-                className={`flex items-center gap-2 text-sm ${i <= loadingStep ? "text-navy" : "text-slate-400"}`}
+                className={`flex items-center gap-2 text-sm ${i <= loadingStep ? "text-navy" : "text-muted"}`}
               >
                 {i < loadingStep || loadingStep === LOADING_STAGES.length ? (
                   <CheckCircle2 className="h-4 w-4 text-glacier" />
@@ -209,10 +214,8 @@ export default function AuditFlow() {
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-semibold tracking-tight text-navy">
-            Results for {hostname}
-          </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <h2 className="type-h2 text-navy">Results for {hostname}</h2>
+          <p className="mt-1 text-sm text-muted">
             Sample data for {FICTIONAL_BUSINESS.name} ·{" "}
             {FICTIONAL_BUSINESS.industry} · {FICTIONAL_BUSINESS.location}
           </p>
@@ -222,7 +225,7 @@ export default function AuditFlow() {
           <button
             type="button"
             onClick={reset}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-white px-3.5 py-2 text-sm font-semibold text-navy ring-1 ring-line transition-colors hover:bg-paper"
+            className={buttonClasses("secondary", "sm")}
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
             Start over
@@ -270,7 +273,7 @@ export default function AuditFlow() {
               label="Illustrative search performance trend rising from 42 to 58 over twelve weeks"
             />
           </div>
-          <div className="mt-1 flex justify-between text-xs text-slate-400">
+          <div className="mt-1 flex justify-between text-xs text-muted">
             <span>12 weeks ago</span>
             <span>Today</span>
           </div>
@@ -307,7 +310,7 @@ export default function AuditFlow() {
                   className="mt-0.5 h-4 w-4 shrink-0 text-amber-500"
                   aria-hidden="true"
                 />
-                <span className="text-sm leading-snug text-slate-600">
+                <span className="text-sm leading-snug text-body">
                   <span className="font-medium text-navy">{issue.title}</span>{" "}
                   · {issue.severity} · {issue.pages}
                 </span>
@@ -321,7 +324,7 @@ export default function AuditFlow() {
             <h3 className="font-semibold text-navy">AI visibility</h3>
             <SampleBadge />
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-slate-600">
+          <p className="mt-4 text-sm leading-relaxed text-body">
             Mentioned in {AI_VISIBILITY.mentioned} of{" "}
             {AI_VISIBILITY.promptsTested} sample prompts · Recommended in{" "}
             {AI_VISIBILITY.recommended} · Share of voice{" "}
@@ -349,13 +352,13 @@ export default function AuditFlow() {
               />
               <div>
                 <p className="font-medium text-navy">
-                  <span className="text-slate-400">{i + 1}. </span>
+                  <span className="text-muted">{i + 1}. </span>
                   {rec.title}
                 </p>
-                <p className="mt-0.5 text-sm leading-relaxed text-slate-600">
+                <p className="mt-0.5 text-sm leading-relaxed text-body">
                   {rec.detail}
                 </p>
-                <p className="mt-1 text-xs font-medium text-slate-500">
+                <p className="mt-1 text-xs font-medium text-muted">
                   Impact: {rec.impact} · Effort: {rec.effort}
                 </p>
               </div>
@@ -365,26 +368,26 @@ export default function AuditFlow() {
       </Card>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <div className="rounded-2xl bg-navy p-6 sm:p-7">
+        <div className="rounded-2xl bg-navy p-6 shadow-card sm:p-7">
           <h3 className="text-lg font-semibold text-white">
             See what ongoing monitoring looks like
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-300">
+          <p className="mt-2 text-sm leading-relaxed text-ondark">
             Icepath Intelligence tracks these same checks over time, so you
             can see whether the work is moving the number.
           </p>
           <div className="mt-5">
-            <Button href="/intelligence" variant="light">
+            <Button href="/intelligence" variant="onDark">
               Explore Icepath Intelligence
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
         </div>
-        <div className="rounded-2xl border border-line bg-white p-6 sm:p-7">
+        <div className="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-7">
           <h3 className="text-lg font-semibold text-navy">
             Want a real audit of {hostname}?
           </h3>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 text-sm leading-relaxed text-body">
             The live Icepath analyzer measures your actual website with a
             deterministic rulebook — no sample data, no guesses.
           </p>

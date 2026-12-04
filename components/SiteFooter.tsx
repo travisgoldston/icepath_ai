@@ -27,7 +27,7 @@ function FooterColumn({
             <li key={link.label}>
               <a
                 href={link.href}
-                className="text-sm text-slate-300 transition-colors hover:text-white"
+                className="text-sm text-ondark transition-colors duration-200 hover:text-white"
               >
                 {link.label}
               </a>
@@ -36,7 +36,7 @@ function FooterColumn({
             <li key={link.label}>
               <Link
                 href={link.href}
-                className="text-sm text-slate-300 transition-colors hover:text-white"
+                className="text-sm text-ondark transition-colors duration-200 hover:text-white"
               >
                 {link.label}
               </Link>
@@ -51,15 +51,15 @@ function FooterColumn({
 export default function SiteFooter() {
   const year = COPYRIGHT_YEAR;
   return (
-    <footer className="bg-navy text-slate-300">
-      <Container className="py-14">
+    <footer className="bg-navy text-ondark">
+      <Container className="py-16 sm:py-20">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <LogoLockup dark />
             <p className="mt-4 text-sm font-semibold tracking-[0.18em] text-brand">
               {TAGLINE}
             </p>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-300">
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-ondark">
               Practical software that helps small and midsize businesses
               understand where they stand online and decide what to do next.
             </p>
@@ -73,7 +73,7 @@ export default function SiteFooter() {
           <p>Copyright {year} Icepath. All rights reserved.</p>
           <p>
             Social profiles coming soon.{" "}
-            <span className="text-slate-400">
+            <span className="text-ondark-muted">
               Follow along at icepath.ai for now.
             </span>
           </p>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Scale } from "lucide-react";
-import { Container } from "@/components/ui";
+import { Section } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -63,44 +63,38 @@ const SECTIONS = [
 
 export default function TermsPage() {
   return (
-    <section className="bg-white">
-      <Container className="max-w-3xl py-14 sm:py-20">
-        <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5">
-          <p className="flex items-start gap-2.5 text-sm leading-relaxed text-amber-900">
-            <Scale className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>
-              <span className="font-semibold">
-                DRAFT — requires legal review.
-              </span>{" "}
-              This page is placeholder content. It is not a valid terms of
-              service and must be reviewed by a qualified attorney before
-              Icepath accepts paying customers.
-            </span>
-          </p>
-        </div>
-
-        <h1 className="mt-10 text-4xl font-semibold tracking-tight text-navy">
-          Terms of Service
-        </h1>
-        <p className="mt-3 text-sm text-slate-500">
-          Last updated: not yet published. Effective date to be set on legal
-          approval.
+    <Section size="narrow">
+      <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5">
+        <p className="flex items-start gap-2.5 text-sm leading-relaxed text-amber-900">
+          <Scale className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>
+            <span className="font-semibold">
+              DRAFT — requires legal review.
+            </span>{" "}
+            This page is placeholder content. It is not a valid terms of
+            service and must be reviewed by a qualified attorney before
+            Icepath accepts paying customers.
+          </span>
         </p>
+      </div>
 
-        <div className="mt-10 space-y-8">
-          {SECTIONS.map((s) => (
-            <section key={s.title}>
-              <h2 className="text-lg font-semibold text-navy">{s.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                {s.body}
-              </p>
-              <p className="mt-2 text-xs font-semibold tracking-wide text-amber-700 uppercase">
-                Requires legal review
-              </p>
-            </section>
-          ))}
-        </div>
-      </Container>
-    </section>
+      <h1 className="type-h1 mt-10 text-navy">Terms of Service</h1>
+      <p className="mt-3 text-sm text-muted">
+        Last updated: not yet published. Effective date to be set on legal
+        approval.
+      </p>
+
+      <div className="mt-10 space-y-8">
+        {SECTIONS.map((s) => (
+          <section key={s.title}>
+            <h2 className="text-lg font-semibold text-navy">{s.title}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-body">{s.body}</p>
+            <p className="mt-2 text-xs font-semibold tracking-wide text-amber-700 uppercase">
+              Requires legal review
+            </p>
+          </section>
+        ))}
+      </div>
+    </Section>
   );
 }

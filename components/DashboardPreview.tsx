@@ -31,23 +31,39 @@ function Panel({ title, children }: { title: string; children: React.ReactNode }
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-lg font-semibold text-navy">{title}</h3>
+        <h3 className="type-h3 text-navy">{title}</h3>
         <SampleBadge />
       </div>
-      <div className="mt-4">{children}</div>
+      <div className="mt-5">{children}</div>
     </div>
+  );
+}
+
+/** Status dot for an AI prompt outcome. */
+function PromptStatus({ result }: { result: string }) {
+  const dot =
+    result === "Recommended"
+      ? "bg-glacier"
+      : result === "Mentioned, not recommended"
+        ? "bg-brand"
+        : "bg-muted";
+  return (
+    <span className="inline-flex items-center gap-2 text-sm text-body">
+      <span className={`h-2 w-2 shrink-0 rounded-full ${dot}`} aria-hidden="true" />
+      {result}
+    </span>
   );
 }
 
 export default function DashboardPreview() {
   const [tab, setTab] = useState<Tab>("Overview");
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-lg shadow-navy/5">
+    <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-raised">
       <div className="border-b border-line bg-paper px-4 pt-4 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
           <p className="text-sm font-semibold text-navy">
             {FICTIONAL_BUSINESS.name}
-            <span className="ml-2 font-normal text-slate-500">
+            <span className="ml-2 font-normal text-muted">
               {FICTIONAL_BUSINESS.industry} · {FICTIONAL_BUSINESS.location}
             </span>
           </p>
@@ -56,7 +72,7 @@ export default function DashboardPreview() {
         <div
           role="tablist"
           aria-label="Product preview sections"
-          className="flex gap-1 overflow-x-auto pb-px"
+          className="flex gap-1 overflow-x-auto"
         >
           {TABS.map((t) => (
             <button
@@ -65,10 +81,10 @@ export default function DashboardPreview() {
               role="tab"
               aria-selected={tab === t}
               onClick={() => setTab(t)}
-              className={`shrink-0 rounded-t-lg px-3 py-2 text-sm font-medium transition-colors ${
+              className={`-mb-px shrink-0 border-b-2 px-3 pt-1 pb-2.5 text-sm font-medium whitespace-nowrap transition-colors duration-200 ${
                 tab === t
-                  ? "bg-white text-navy ring-1 ring-line"
-                  : "text-slate-500 hover:text-navy"
+                  ? "border-glacier text-navy"
+                  : "border-transparent text-muted hover:text-navy"
               }`}
             >
               {t}
@@ -102,7 +118,7 @@ export default function DashboardPreview() {
                 <p className="mt-2 text-sm font-medium text-navy">AI visibility</p>
               </div>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-slate-600">
+            <p className="mt-4 text-sm leading-relaxed text-body">
               Three scores, one picture. Health covers the website itself,
               search covers how customers find it, and AI visibility covers
               how AI systems describe it. Each score is explained in plain
@@ -117,7 +133,7 @@ export default function DashboardPreview() {
               values={SEARCH_TREND}
               label="Illustrative search performance trend rising from 42 to 58 over twelve weeks"
             />
-            <div className="mt-3 flex justify-between text-xs text-slate-400">
+            <div className="mt-3 flex justify-between text-xs text-muted">
               <span>12 weeks ago</span>
               <span>Today</span>
             </div>
@@ -128,7 +144,7 @@ export default function DashboardPreview() {
                 ["Local pack appearances", "6"],
               ].map(([label, value]) => (
                 <div key={label} className="rounded-xl border border-line p-3">
-                  <dt className="text-xs text-slate-500">{label}</dt>
+                  <dt className="text-xs text-muted">{label}</dt>
                   <dd className="mt-1 text-xl font-semibold text-navy tabular-nums">
                     {value}
                   </dd>
@@ -152,10 +168,10 @@ export default function DashboardPreview() {
                   />
                   <div className="min-w-0">
                     <p className="font-medium text-navy">{issue.title}</p>
-                    <p className="mt-0.5 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-0.5 text-sm leading-relaxed text-body">
                       {issue.detail}
                     </p>
-                    <p className="mt-1.5 text-xs font-medium text-slate-500">
+                    <p className="mt-1.5 text-xs font-medium text-muted">
                       Severity: {issue.severity} · {issue.pages}
                     </p>
                   </div>
@@ -175,7 +191,7 @@ export default function DashboardPreview() {
               }))}
               label="Illustrative overall scores: Acme 62, Riverside Plumbing 74, Summit Air and Heat 68, Bluebonnet Mechanical 55"
             />
-            <p className="mt-4 text-sm leading-relaxed text-slate-600">
+            <p className="mt-4 text-sm leading-relaxed text-body">
               Competitor scores are illustrative examples. In the real
               product, competitor monitoring compares public signals only —
               never private data — and always shows what was measured and
@@ -194,7 +210,7 @@ export default function DashboardPreview() {
                 ["Share of voice", `${AI_VISIBILITY.shareOfVoice}%`],
               ].map(([label, value]) => (
                 <div key={label} className="rounded-xl border border-line p-3">
-                  <dt className="text-xs text-slate-500">{label}</dt>
+                  <dt className="text-xs text-muted">{label}</dt>
                   <dd className="mt-1 text-xl font-semibold text-navy tabular-nums">
                     {value}
                   </dd>
@@ -210,7 +226,9 @@ export default function DashboardPreview() {
                   <p className="text-sm font-medium text-navy">
                     &ldquo;{p.prompt}&rdquo;
                   </p>
-                  <p className="mt-1 text-sm text-slate-600">{p.result}</p>
+                  <p className="mt-1.5">
+                    <PromptStatus result={p.result} />
+                  </p>
                 </li>
               ))}
             </ul>
@@ -238,13 +256,13 @@ export default function DashboardPreview() {
                   />
                   <div className="min-w-0">
                     <p className="font-medium text-navy">
-                      <span className="text-slate-400">{i + 1}. </span>
+                      <span className="text-muted">{i + 1}. </span>
                       {rec.title}
                     </p>
-                    <p className="mt-0.5 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-0.5 text-sm leading-relaxed text-body">
                       {rec.detail}
                     </p>
-                    <p className="mt-1.5 text-xs font-medium text-slate-500">
+                    <p className="mt-1.5 text-xs font-medium text-muted">
                       Impact: {rec.impact} · Effort: {rec.effort}
                     </p>
                   </div>
@@ -260,7 +278,7 @@ export default function DashboardPreview() {
               weeks={HISTORY_WEEKS}
               label="Illustrative weekly overall scores rising from 48 to 62 over twelve weeks"
             />
-            <p className="mt-4 text-sm leading-relaxed text-slate-600">
+            <p className="mt-4 text-sm leading-relaxed text-body">
               Weekly snapshots show whether the work is moving the number.
               Reports compare the same checks, the same way, every week — so
               a change in the score means a change in the website, not a

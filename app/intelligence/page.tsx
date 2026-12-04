@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import {
+  Activity,
   ArrowRight,
   BarChart3,
   Building2,
   CheckCircle2,
   FileText,
-  Globe,
   History,
   ListChecks,
+  Radar,
   Search,
-  Sparkles,
   Users,
 } from "lucide-react";
 import DashboardMock from "@/components/DashboardMock";
@@ -17,8 +17,9 @@ import {
   Button,
   Card,
   Container,
-  Eyebrow,
+  PageHero,
   SampleBadge,
+  Section,
   SectionHeading,
 } from "@/components/ui";
 
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
 
 const FEATURES = [
   {
-    icon: Globe,
+    icon: Activity,
     title: "Website health scoring",
     text: "One overall score with the exact issues behind it — technical problems, on-page gaps, and speed — explained in plain language.",
   },
@@ -52,7 +53,7 @@ const FEATURES = [
     text: "Compare your visibility with nearby competitors using public signals, and see where the gap is closable.",
   },
   {
-    icon: Sparkles,
+    icon: Radar,
     title: "AI visibility testing",
     text: "Sample prompts run against selected AI systems, showing when your business is mentioned or recommended — with the sample size and limits stated every time.",
   },
@@ -94,210 +95,205 @@ const EXAMPLE_REPORTS = [
     text: "Visibility trend, tracked searches, and local pack presence over time, with the pages behind each movement.",
   },
   {
-    icon: Sparkles,
+    icon: Radar,
     title: "AI Visibility Report",
     text: "Prompt-by-prompt results showing mentions, recommendations, and cited sources, with sample size and methodology stated on every page.",
+  },
+];
+
+const STEPS = [
+  {
+    step: "01",
+    title: "Enter Your Website",
+    text: "Start with your business website. No setup, no code, no credit card.",
+  },
+  {
+    step: "02",
+    title: "Discover Your Opportunities",
+    text: "Review an understandable assessment of website health and online visibility.",
+  },
+  {
+    step: "03",
+    title: "Take Action",
+    text: "Get prioritized recommendations that help you decide what to improve next.",
   },
 ];
 
 export default function IntelligencePage() {
   return (
     <>
-      <section className="bg-paper">
-        <Container className="pt-14 pb-16 sm:pt-20 sm:pb-20">
-          <div className="mx-auto max-w-3xl text-center">
-            <Eyebrow>Icepath Intelligence</Eyebrow>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight text-balance text-navy sm:text-5xl">
-              Know where you stand. Decide what to do next.
-            </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-slate-600">
-              Icepath Intelligence turns website health, search performance,
-              competitor position, and AI visibility into one clear picture —
-              and a prioritized list of what to improve first.
-            </p>
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button href="/audit">
-                Run Your Free Audit
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-              <Button href="/pricing" variant="secondary">
-                See pricing
-              </Button>
-            </div>
-          </div>
-          <div className="mx-auto mt-12 max-w-5xl">
-            <DashboardMock />
-            <p className="mt-3 text-center text-xs text-slate-400">
-              Demonstration dashboard with sample data for a fictional
-              business.
-            </p>
-          </div>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="Icepath Intelligence"
+        title="Know where you stand. Decide what to do next."
+        description="Icepath Intelligence turns website health, search performance, competitor position, and AI visibility into one clear picture — and a prioritized list of what to improve first."
+        actions={
+          <>
+            <Button href="/audit">
+              Run Your Free Audit
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+            <Button href="/pricing" variant="secondary">
+              See pricing
+            </Button>
+          </>
+        }
+      >
+        <div className="mx-auto mt-12 max-w-5xl">
+          <DashboardMock />
+          <p className="mt-3 text-center text-xs text-muted">
+            Demonstration dashboard with sample data for a fictional
+            business.
+          </p>
+        </div>
+      </PageHero>
 
-      <section className="bg-white">
-        <Container className="py-16 sm:py-24">
-          <SectionHeading
-            eyebrow="What it does"
-            title="Four views. One clear picture."
-          />
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURES.map((f) => (
-              <li key={f.title}>
-                <Card className="h-full p-6">
+      <Section>
+        <SectionHeading
+          eyebrow="What it does"
+          title="Four views. One clear picture."
+        />
+        <ul className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURES.map((f) => (
+            <li key={f.title} className="border-t border-line pt-6">
+              <f.icon className="h-6 w-6 text-glacier" aria-hidden="true" />
+              <h3 className="type-h3 mt-4 text-navy">{f.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-body">
+                {f.text}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section tone="paper" divided>
+        <SectionHeading
+          eyebrow="How it works"
+          title="From uncertainty to a clearer path forward."
+        />
+        <ol className="mx-auto mt-14 grid max-w-5xl gap-x-8 gap-y-10 md:grid-cols-3">
+          {STEPS.map((s) => (
+            <li key={s.step} className="border-t-2 border-navy pt-5">
+              <p className="text-sm font-semibold text-glacier tabular-nums">
+                {s.step}
+              </p>
+              <h3 className="type-h3 mt-3 text-navy">{s.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-body">
+                {s.text}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section>
+        <SectionHeading
+          eyebrow="Example reports"
+          title="Reports you can actually read."
+          description="Every report is built for the person who has to act on it. Sample layouts with demonstration data."
+        />
+        <ul className="mt-12 grid gap-4 md:grid-cols-3">
+          {EXAMPLE_REPORTS.map((r) => (
+            <li key={r.title}>
+              <Card className="flex h-full flex-col p-6">
+                <div className="flex items-start justify-between gap-3">
                   <span className="inline-flex rounded-xl bg-frost p-3">
-                    <f.icon className="h-6 w-6 text-glacier" aria-hidden="true" />
+                    <r.icon
+                      className="h-6 w-6 text-glacier"
+                      aria-hidden="true"
+                    />
                   </span>
-                  <h3 className="mt-4 font-semibold text-navy">{f.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {f.text}
-                  </p>
-                </Card>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
+                  <SampleBadge />
+                </div>
+                <h3 className="mt-4 font-semibold text-navy">{r.title}</h3>
+                <p className="mt-2 flex-1 text-sm leading-relaxed text-body">
+                  {r.text}
+                </p>
+                <div
+                  className="mt-5 rounded-lg border border-line bg-paper p-4"
+                  aria-hidden="true"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="h-2 w-24 rounded-full bg-mist" />
+                    <span className="h-2 w-10 rounded-full bg-line" />
+                  </div>
+                  <div className="mt-3 space-y-2">
+                    <div className="h-2 w-full rounded-full bg-line" />
+                    <div className="h-2 w-4/5 rounded-full bg-line" />
+                    <div className="h-2 w-3/5 rounded-full bg-line" />
+                  </div>
+                  <div className="mt-3 flex gap-2">
+                    <span className="h-2 w-14 rounded-full bg-mist" />
+                    <span className="h-2 w-14 rounded-full bg-line" />
+                  </div>
+                </div>
+              </Card>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      <section className="border-y border-line bg-paper">
-        <Container className="py-16 sm:py-24">
-          <SectionHeading
-            eyebrow="How it works"
-            title="From uncertainty to a clearer path forward."
-          />
-          <ol className="mx-auto mt-12 grid max-w-5xl gap-4 md:grid-cols-3">
-            {[
-              {
-                step: "1",
-                title: "Enter Your Website",
-                text: "Start with your business website. No setup, no code, no credit card.",
-              },
-              {
-                step: "2",
-                title: "Discover Your Opportunities",
-                text: "Review an understandable assessment of website health and online visibility.",
-              },
-              {
-                step: "3",
-                title: "Take Action",
-                text: "Get prioritized recommendations that help you decide what to improve next.",
-              },
-            ].map((s) => (
-              <li key={s.step}>
-                <Card className="h-full p-6">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy text-sm font-semibold text-white">
-                    {s.step}
+      <Section tone="paper" divided>
+        <div className="grid gap-12 lg:grid-cols-2">
+          <div>
+            <Building2 className="h-6 w-6 text-glacier" aria-hidden="true" />
+            <h2 className="type-h2 mt-4 text-navy">
+              Built for business owners
+            </h2>
+            <p className="mt-3 leading-relaxed text-body">
+              You run a business, not a marketing department. Intelligence
+              is written for you.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {SMB_BENEFITS.map((b) => (
+                <li key={b} className="flex items-start gap-3">
+                  <CheckCircle2
+                    className="mt-0.5 h-5 w-5 shrink-0 text-glacier"
+                    aria-hidden="true"
+                  />
+                  <span className="text-sm leading-relaxed text-body">
+                    {b}
                   </span>
-                  <h3 className="mt-4 font-semibold text-navy">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {s.text}
-                  </p>
-                </Card>
-              </li>
-            ))}
-          </ol>
-        </Container>
-      </section>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <Users className="h-6 w-6 text-glacier" aria-hidden="true" />
+            <h2 className="type-h2 mt-4 text-navy">
+              Useful for agencies and consultants
+            </h2>
+            <p className="mt-3 leading-relaxed text-body">
+              For independent SEO consultants, freelancers, and boutique
+              agencies who need honest measurement they can stand behind.
+            </p>
+            <ul className="mt-6 space-y-3">
+              {AGENCY_BENEFITS.map((b) => (
+                <li key={b} className="flex items-start gap-3">
+                  <CheckCircle2
+                    className="mt-0.5 h-5 w-5 shrink-0 text-glacier"
+                    aria-hidden="true"
+                  />
+                  <span className="text-sm leading-relaxed text-body">
+                    {b}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Section>
 
       <section className="bg-white">
-        <Container className="py-16 sm:py-24">
-          <SectionHeading
-            eyebrow="Example reports"
-            title="Reports you can actually read."
-            description="Every report is built for the person who has to act on it. Sample layouts with demonstration data."
-          />
-          <ul className="mt-12 grid gap-4 md:grid-cols-3">
-            {EXAMPLE_REPORTS.map((r) => (
-              <li key={r.title}>
-                <Card className="h-full p-6">
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="inline-flex rounded-xl bg-frost p-3">
-                      <r.icon
-                        className="h-6 w-6 text-glacier"
-                        aria-hidden="true"
-                      />
-                    </span>
-                    <SampleBadge />
-                  </div>
-                  <h3 className="mt-4 font-semibold text-navy">{r.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                    {r.text}
-                  </p>
-                </Card>
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </section>
-
-      <section className="border-y border-line bg-paper">
-        <Container className="py-16 sm:py-24">
-          <div className="grid gap-10 lg:grid-cols-2">
-            <div>
-              <span className="inline-flex rounded-xl bg-frost p-3">
-                <Building2 className="h-6 w-6 text-glacier" aria-hidden="true" />
-              </span>
-              <h2 className="mt-4 text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
-                Built for business owners
-              </h2>
-              <p className="mt-3 leading-relaxed text-slate-600">
-                You run a business, not a marketing department. Intelligence
-                is written for you.
-              </p>
-              <ul className="mt-6 space-y-3">
-                {SMB_BENEFITS.map((b) => (
-                  <li key={b} className="flex items-start gap-3">
-                    <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-glacier"
-                      aria-hidden="true"
-                    />
-                    <span className="text-sm leading-relaxed text-slate-600">
-                      {b}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <span className="inline-flex rounded-xl bg-frost p-3">
-                <Users className="h-6 w-6 text-glacier" aria-hidden="true" />
-              </span>
-              <h2 className="mt-4 text-2xl font-semibold tracking-tight text-navy sm:text-3xl">
-                Useful for agencies and consultants
-              </h2>
-              <p className="mt-3 leading-relaxed text-slate-600">
-                For independent SEO consultants, freelancers, and boutique
-                agencies who need honest measurement they can stand behind.
-              </p>
-              <ul className="mt-6 space-y-3">
-                {AGENCY_BENEFITS.map((b) => (
-                  <li key={b} className="flex items-start gap-3">
-                    <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-glacier"
-                      aria-hidden="true"
-                    />
-                    <span className="text-sm leading-relaxed text-slate-600">
-                      {b}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      <section className="bg-white pb-16 sm:pb-24">
-        <Container>
+        <Container className="pt-0 pb-20 sm:pb-28">
           <div className="overflow-hidden rounded-3xl bg-navy px-6 py-14 text-center sm:px-12">
-            <h2 className="mx-auto max-w-xl text-3xl font-semibold tracking-tight text-balance text-white sm:text-4xl">
+            <h2 className="type-h2 mx-auto max-w-xl text-balance text-white">
               Start with a clearer picture.
             </h2>
-            <p className="mx-auto mt-4 max-w-xl leading-relaxed text-slate-300">
+            <p className="type-lead mx-auto mt-4 max-w-xl text-ondark">
               Run a free audit of your website. No credit card required.
             </p>
             <div className="mt-8">
-              <Button href="/audit" variant="light">
+              <Button href="/audit" variant="onDark">
                 Run Your Free Audit
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
