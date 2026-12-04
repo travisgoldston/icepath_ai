@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import LogoMark from "./LogoMark";
-import { Button } from "./ui";
+import { AuditCta } from "./ui";
 import { APP_URL, NAV_LINKS } from "@/lib/site";
 
 export function LogoLockup({ dark = false }: { dark?: boolean }) {
@@ -79,10 +79,7 @@ export default function SiteHeader() {
           >
             Sign In
           </a>
-          <Button href="/audit" size="sm">
-            Run Free Audit
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
+          <AuditCta label="Run Free Audit" size="sm" />
         </div>
 
         <button
@@ -135,14 +132,11 @@ export default function SiteHeader() {
               </a>
             </li>
             <li className="pt-2">
-              <Button
-                href="/audit"
+              <AuditCta
+                label="Run Free Audit"
                 className="w-full"
                 onClick={() => setOpen(false)}
-              >
-                Run Free Audit
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
+              />
             </li>
           </ul>
         </nav>

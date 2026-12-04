@@ -1,5 +1,7 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
+import { ANALYZER_URL } from "@/lib/site";
 
 /* ------------------------------------------------------------------ */
 /* Layout                                                              */
@@ -182,6 +184,44 @@ export function Button({
 /* ------------------------------------------------------------------ */
 /* Type                                                                */
 /* ------------------------------------------------------------------ */
+
+/**
+ * The one audit CTA. Every primary audit call-to-action on the site
+ * points at the REAL analyzer (icepath.app/analyze) and uses this
+ * component, so the destination and the external-link treatment can
+ * never drift. The on-site /audit route is a labeled sample preview,
+ * not the conversion goal.
+ */
+export function AuditCta({
+  label = "Run Your Free Audit",
+  variant = "primary",
+  size = "md",
+  className = "",
+  ariaLabel,
+  onClick,
+}: {
+  label?: string;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  className?: string;
+  ariaLabel?: string;
+  onClick?: () => void;
+}) {
+  return (
+    <Button
+      href={ANALYZER_URL}
+      external
+      variant={variant}
+      size={size}
+      className={className}
+      ariaLabel={ariaLabel}
+      onClick={onClick}
+    >
+      {label}
+      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+    </Button>
+  );
+}
 
 export function Eyebrow({
   children,

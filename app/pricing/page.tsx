@@ -148,7 +148,7 @@ export default function PricingPage() {
           </p>
           <p className="mt-3">
             <Button href="/audit" variant="secondary">
-              Try the audit prototype
+              See a sample audit
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </p>

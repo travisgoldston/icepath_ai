@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import DashboardMock from "@/components/DashboardMock";
 import {
+  AuditCta,
   Button,
   Card,
   Container,
@@ -22,6 +23,7 @@ import {
   Section,
   SectionHeading,
 } from "@/components/ui";
+import { AUDIT_MICROCOPY } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Icepath Intelligence",
@@ -101,24 +103,6 @@ const EXAMPLE_REPORTS = [
   },
 ];
 
-const STEPS = [
-  {
-    step: "01",
-    title: "Enter Your Website",
-    text: "Start with your business website. No setup, no code, no credit card.",
-  },
-  {
-    step: "02",
-    title: "Discover Your Opportunities",
-    text: "Review an understandable assessment of website health and online visibility.",
-  },
-  {
-    step: "03",
-    title: "Take Action",
-    text: "Get prioritized recommendations that help you decide what to improve next.",
-  },
-];
-
 export default function IntelligencePage() {
   return (
     <>
@@ -126,12 +110,10 @@ export default function IntelligencePage() {
         eyebrow="Icepath Intelligence"
         title="Know where you stand. Decide what to do next."
         description="Icepath Intelligence turns website health, search performance, competitor position, and AI visibility into one clear picture — and a prioritized list of what to improve first."
+        note="The free audit is available today. Ongoing monitoring is coming soon."
         actions={
           <>
-            <Button href="/audit">
-              Run Your Free Audit
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
+            <AuditCta />
             <Button href="/pricing" variant="secondary">
               See pricing
             </Button>
@@ -151,6 +133,7 @@ export default function IntelligencePage() {
         <SectionHeading
           eyebrow="What it does"
           title="Four views. One clear picture."
+          description="What ongoing monitoring will track, measured the same way every week. The free audit covers the first checks today."
         />
         <ul className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
@@ -165,24 +148,45 @@ export default function IntelligencePage() {
         </ul>
       </Section>
 
+      {/* Availability: what exists today vs. what is coming. This
+          replaces the duplicated How-it-works steps, which repeat the
+          homepage section word for word. */}
       <Section tone="paper" divided>
         <SectionHeading
-          eyebrow="How it works"
-          title="From uncertainty to a clearer path forward."
+          eyebrow="Availability"
+          title="Start today. Monitoring follows."
         />
-        <ol className="mx-auto mt-14 grid max-w-5xl gap-x-8 gap-y-10 md:grid-cols-3">
-          {STEPS.map((s) => (
-            <li key={s.step} className="border-t-2 border-navy pt-5">
-              <p className="text-sm font-semibold text-glacier tabular-nums">
-                {s.step}
-              </p>
-              <h3 className="type-h3 mt-3 text-navy">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-body">
-                {s.text}
-              </p>
-            </li>
-          ))}
-        </ol>
+        <div className="mx-auto mt-14 grid max-w-4xl gap-4 md:grid-cols-2">
+          <Card className="flex flex-col p-7">
+            <h3 className="text-lg font-semibold text-navy">
+              Available today: the free audit
+            </h3>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-body">
+              The live analyzer scores your website now — SEO Health and
+              AI Readiness, every check explained, results on screen. No
+              email, no account, no credit card.
+            </p>
+            <div className="mt-6">
+              <AuditCta className="w-full" />
+            </div>
+          </Card>
+          <Card className="flex flex-col p-7">
+            <h3 className="text-lg font-semibold text-navy">
+              Coming soon: ongoing monitoring
+            </h3>
+            <p className="mt-2 flex-1 text-sm leading-relaxed text-body">
+              The same checks, repeated weekly, with competitor tracking
+              and historical reporting. Under development — no payment is
+              accepted and no launch date is promised.
+            </p>
+            <div className="mt-6">
+              <Button href="/pricing" variant="secondary" className="w-full">
+                See pricing and the waitlist
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </div>
+          </Card>
+        </div>
       </Section>
 
       <Section>
@@ -290,13 +294,10 @@ export default function IntelligencePage() {
               Start with a clearer picture.
             </h2>
             <p className="type-lead mx-auto mt-4 max-w-xl text-ondark">
-              Run a free audit of your website. No credit card required.
+              Run a free audit of your website. {AUDIT_MICROCOPY}
             </p>
             <div className="mt-8">
-              <Button href="/audit" variant="onDark">
-                Run Your Free Audit
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
+              <AuditCta variant="onDark" />
             </div>
           </div>
         </Container>

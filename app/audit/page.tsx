@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { Info } from "lucide-react";
 import AuditFlow from "@/components/AuditFlow";
-import { PageHero } from "@/components/ui";
+import { AuditCta, Button, PageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Free Website Audit",
+  title: "Sample Audit",
   description:
-    "Discover what is holding your website back. An interactive demonstration of the Icepath audit experience using clearly labeled sample data.",
+    "Preview the Icepath audit experience with clearly labeled sample data. For a real analysis of your website, run the free live analyzer — no email, no account.",
   openGraph: {
-    title: "Free Website Audit | Icepath",
+    title: "Sample Audit | Icepath",
     description:
-      "Discover what is holding your website back — a demonstration using sample data.",
+      "A demonstration of the audit experience using sample data. The live analyzer measures your real website.",
     url: "https://icepath.ai/audit",
     type: "website",
   },
@@ -18,20 +19,36 @@ export const metadata: Metadata = {
 export default function AuditPage() {
   return (
     <PageHero
-      eyebrow="Free audit prototype"
-      title="Discover what's holding your website back."
-      description="Enter your website to explore opportunities to improve your online visibility."
+      eyebrow="Sample audit · Demonstration"
+      title="See a sample audit before you run yours."
+      description="This page previews the audit experience with clearly labeled sample data. Nothing here fetches or measures a website. For a real analysis of your own site, run the live analyzer."
+      actions={
+        <>
+          <AuditCta label="Run the Real Audit" size="lg" />
+          <Button href="#sample-audit" variant="secondary" size="lg">
+            See the sample below
+          </Button>
+        </>
+      }
+      note="Free · No email · No account · Results on screen."
     >
-      <div className="mt-10">
-        <AuditFlow />
+      <div id="sample-audit" className="mx-auto mt-12 max-w-2xl scroll-mt-24">
+        <p className="flex items-start gap-2.5 rounded-xl bg-frost p-4 text-left text-sm leading-relaxed text-deep">
+          <Info
+            className="mt-0.5 h-4 w-4 shrink-0 text-glacier"
+            aria-hidden="true"
+          />
+          <span>
+            <span className="font-semibold">Demonstration.</span> The
+            sample below does not fetch, crawl, or measure the website
+            you enter. Results are sample data for a fictional business,
+            labeled as such throughout.
+          </span>
+        </p>
+        <div className="mt-6">
+          <AuditFlow />
+        </div>
       </div>
-      <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-body">
-        How this prototype works: the audit on this page is a
-        demonstration. It does not fetch, crawl, or measure the website
-        you enter. Results are sample data for a fictional business,
-        labeled as such throughout. The live analyzer at icepath.app is
-        the real measurement tool.
-      </p>
     </PageHero>
   );
 }

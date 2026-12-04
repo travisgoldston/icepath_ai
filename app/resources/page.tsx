@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { ArrowRight, BookOpen, Clock } from "lucide-react";
+import { BookOpen, Clock } from "lucide-react";
 import {
-  Button,
+  AuditCta,
   Eyebrow,
   PageHero,
   Section,
 } from "@/components/ui";
 import { RESOURCE_ARTICLES, type ResourceCategory } from "@/lib/sample-data";
+import { AUDIT_MICROCOPY } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Resources",
@@ -147,11 +148,9 @@ export default function ResourcesPage() {
             to your own website.
           </p>
           <div className="mt-6">
-            <Button href="/audit">
-              Run Your Free Audit
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
+            <AuditCta />
           </div>
+          <p className="mt-3 text-sm text-muted">{AUDIT_MICROCOPY}</p>
         </div>
       </Section>
     </>

@@ -4,6 +4,11 @@ export const SITE_URL = "https://icepath.ai";
 // when the site is rebuilt in a new year.
 export const COPYRIGHT_YEAR = 2026;export const APP_URL = "https://icepath.app";
 export const ANALYZER_URL = "https://icepath.app/analyze";
+/** Low-friction truth, reused under every audit CTA. Verified: the live
+ * analyzer asks for no email, no account, and no payment, and shows
+ * results on screen. */
+export const AUDIT_MICROCOPY =
+  "Free · No email · No account · Results on screen.";
 export const TAGLINE = "BUILD WHAT'S NEXT.";
 export const SUPPORTING_COPY =
   "Understand your online visibility, uncover growth opportunities, and make smarter decisions with AI-powered business intelligence.";
@@ -21,7 +26,7 @@ export const NAV_LINKS: NavLink[] = [
 export const FOOTER_PRODUCT_LINKS: NavLink[] = [
   { label: "Icepath Intelligence", href: "/intelligence" },
   { label: "Pricing", href: "/pricing" },
-  { label: "Run Your Free Audit", href: "/audit" },
+  { label: "Run Your Free Audit", href: ANALYZER_URL, external: true },
   { label: "Sign In", href: APP_URL, external: true },
 ];
 

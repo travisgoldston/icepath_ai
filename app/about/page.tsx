@@ -1,19 +1,18 @@
 import type { Metadata } from "next";
 import {
-  ArrowRight,
   Compass,
   Eye,
   HeartHandshake,
   ShieldCheck,
 } from "lucide-react";
 import {
-  Button,
+  AuditCta,
   Container,
   PageHero,
   Section,
   SectionHeading,
 } from "@/components/ui";
-import { TAGLINE } from "@/lib/site";
+import { AUDIT_MICROCOPY, TAGLINE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
@@ -162,13 +161,10 @@ export default function AboutPage() {
               See where your business stands.
             </h2>
             <p className="type-lead mx-auto mt-4 max-w-xl text-ondark">
-              Start with a free audit. No credit card required.
+              Start with a free audit. {AUDIT_MICROCOPY}
             </p>
             <div className="mt-8">
-              <Button href="/audit" variant="onDark">
-                Run Your Free Audit
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
+              <AuditCta variant="onDark" />
             </div>
           </div>
         </Container>

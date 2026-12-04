@@ -21,7 +21,7 @@ const SECTIONS = [
   },
   {
     title: "The service",
-    body: "Placeholder text. Describe the service accurately: a free website audit demonstration, and — once launched — an ongoing monitoring subscription. State what the service does and does not do, including that it never guarantees rankings, traffic, leads, or AI recommendations.",
+    body: "Placeholder text. Describe the service accurately: a free website audit demonstration, and — once launched — an ongoing monitoring subscription. State what the service does and does not do, including that it makes no promises about rankings, traffic, leads, or AI recommendations.",
   },
   {
     title: "Free audit",
@@ -45,7 +45,7 @@ const SECTIONS = [
   },
   {
     title: "Disclaimers",
-    body: "Placeholder text. State that audit results and recommendations are informational, that search and AI results change constantly, and that no outcome is guaranteed.",
+    body: "Placeholder text. State that audit results and recommendations are informational, that search and AI results change constantly, and that no outcome is promised.",
   },
   {
     title: "Limitation of liability",

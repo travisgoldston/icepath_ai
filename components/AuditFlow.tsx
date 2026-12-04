@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import {
   AlertTriangle,
   ArrowRight,
-  ArrowUpRight,
   CheckCircle2,
   Info,
   RotateCcw,
@@ -12,6 +11,7 @@ import {
 } from "lucide-react";
 import { BarList, Donut, TrendLine } from "./charts";
 import {
+  AuditCta,
   Button,
   Card,
   FieldError,
@@ -19,7 +19,6 @@ import {
   buttonClasses,
   fieldLargeClassName,
 } from "./ui";
-import { ANALYZER_URL } from "@/lib/site";
 import {
   AI_VISIBILITY,
   COMPETITORS,
@@ -33,12 +32,16 @@ import {
 type Stage = "form" | "loading" | "results";
 
 const LOADING_STAGES = [
-  "Connecting to your website…",
-  "Checking the basics…",
-  "Reviewing search signals…",
-  "Sampling AI discovery…",
-  "Prioritizing recommendations…",
+  "Loading sample website checks…",
+  "Loading sample search signals…",
+  "Loading sample AI discovery results…",
+  "Loading sample recommendations…",
+  "Finishing the sample…",
 ] as const;
+
+/** Total demo wait: 5 stages × 500ms. A demonstration must not waste
+ * the visitor's time pretending to be a real analysis. */
+const STAGE_MS = 500;
 
 function parseHostname(raw: string): string | null {
   const cleaned = raw.trim().toLowerCase();
@@ -84,11 +87,11 @@ export default function AuditFlow() {
     setStage("loading");
     LOADING_STAGES.forEach((_, i) => {
       timers.current.push(
-        setTimeout(() => setLoadingStep(i), i * 850),
+        setTimeout(() => setLoadingStep(i), i * STAGE_MS),
       );
     });
     timers.current.push(
-      setTimeout(() => setStage("results"), LOADING_STAGES.length * 850),
+      setTimeout(() => setStage("results"), LOADING_STAGES.length * STAGE_MS),
     );
   }
 
@@ -129,7 +132,7 @@ export default function AuditFlow() {
             className={buttonClasses("primary", "lg", "whitespace-nowrap")}
           >
             <Search className="h-4 w-4" aria-hidden="true" />
-            Analyze My Website
+            See sample results
           </button>
         </div>
         {error ? (
@@ -152,13 +155,16 @@ export default function AuditFlow() {
     return (
       <div className="mx-auto max-w-xl" aria-live="polite">
         <div className="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8">
+          <p className="mb-5 flex justify-center">
+            <SampleBadge />
+          </p>
           <div
             className="h-2 overflow-hidden rounded-full bg-frost"
             role="progressbar"
             aria-valuenow={progress}
             aria-valuemin={0}
             aria-valuemax={100}
-            aria-label="Demonstration analysis progress"
+            aria-label="Sample demonstration progress"
           >
             <div
               className="h-full rounded-full bg-glacier transition-all duration-500"
@@ -169,7 +175,8 @@ export default function AuditFlow() {
             {LOADING_STAGES[loadingStep]}
           </p>
           <p className="mt-2 text-center text-sm text-muted">
-            Demonstration for {hostname}. No live analysis is running.
+            Sample demonstration for {hostname}. No live analysis is
+            running.
           </p>
           <div className="mt-6 space-y-2.5" aria-hidden="true">
             {LOADING_STAGES.map((s, i) => (
@@ -214,10 +221,11 @@ export default function AuditFlow() {
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="type-h2 text-navy">Results for {hostname}</h2>
+          <h2 className="type-h2 text-navy">Sample audit results</h2>
           <p className="mt-1 text-sm text-muted">
-            Sample data for {FICTIONAL_BUSINESS.name} ·{" "}
-            {FICTIONAL_BUSINESS.industry} · {FICTIONAL_BUSINESS.location}
+            Shown for {hostname} — demonstration data for{" "}
+            {FICTIONAL_BUSINESS.name}, not measured from the address you
+            entered.
           </p>
         </div>
         <div className="flex gap-2">
@@ -370,31 +378,29 @@ export default function AuditFlow() {
       <div className="mt-6 grid gap-4 md:grid-cols-2">
         <div className="rounded-2xl bg-navy p-6 shadow-card sm:p-7">
           <h3 className="text-lg font-semibold text-white">
-            See what ongoing monitoring looks like
+            Want a real audit of {hostname}?
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-ondark">
-            Icepath Intelligence tracks these same checks over time, so you
-            can see whether the work is moving the number.
+            The live Icepath analyzer measures your actual website with a
+            deterministic rulebook — no sample data, no guesses. Free, no
+            email, no account.
           </p>
           <div className="mt-5">
-            <Button href="/intelligence" variant="onDark">
-              Explore Icepath Intelligence
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
+            <AuditCta label="Run a Real Audit" variant="onDark" />
           </div>
         </div>
         <div className="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-7">
           <h3 className="text-lg font-semibold text-navy">
-            Want a real audit of {hostname}?
+            See what ongoing monitoring looks like
           </h3>
           <p className="mt-2 text-sm leading-relaxed text-body">
-            The live Icepath analyzer measures your actual website with a
-            deterministic rulebook — no sample data, no guesses.
+            Icepath Intelligence tracks these same checks over time, so you
+            can see whether the work is moving the number.
           </p>
           <div className="mt-5">
-            <Button href={ANALYZER_URL} external variant="secondary">
-              Run a real audit
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            <Button href="/intelligence" variant="secondary">
+              Explore Icepath Intelligence
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
         </div>

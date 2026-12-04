@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import {
-  Activity,
   ArrowRight,
-  BarChart3,
   CheckCircle2,
   Compass,
   Eye,
@@ -15,6 +14,7 @@ import {
 import DashboardMock from "@/components/DashboardMock";
 import DashboardPreview from "@/components/DashboardPreview";
 import {
+  AuditCta,
   Button,
   Container,
   Eyebrow,
@@ -22,7 +22,7 @@ import {
   Section,
   SectionHeading,
 } from "@/components/ui";
-import { SUPPORTING_COPY } from "@/lib/site";
+import { AUDIT_MICROCOPY, SUPPORTING_COPY } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Icepath | BUILD WHAT'S NEXT.",
@@ -63,26 +63,32 @@ const UNKNOWNS = [
   },
 ];
 
-const CAPABILITIES = [
+/**
+ * What the live analyzer actually checks, verified against the
+ * analyzer rulebook: classic on-page and technical checks, search
+ * presentation checks, and AI-readiness checks. Nothing here is
+ * promised for the coming-soon monitoring product.
+ */
+const AUDIT_CHECKS = [
+  {
+    icon: Gauge,
+    title: "Website health",
+    text: "The technical basics: secure connection, page titles and descriptions, headings in order, mobile setup, and whether the page loads cleanly.",
+  },
   {
     icon: Search,
-    title: "Search Visibility",
-    text: "Understand organic search performance, discoverability, and opportunities — in plain language, not jargon.",
-  },
-  {
-    icon: Activity,
-    title: "Website Intelligence",
-    text: "Identify technical issues, on-page problems, and website improvement opportunities, ordered by impact.",
-  },
-  {
-    icon: BarChart3,
-    title: "Competitive Insights",
-    text: "Understand competitor positioning and discover opportunities to differentiate, using public signals only.",
+    title: "Search visibility",
+    text: "How the page presents itself to search engines: structured data, sitemap, internal links, image descriptions, and how much useful content the page holds.",
   },
   {
     icon: Radar,
-    title: "AI Visibility",
-    text: "Explore how your business appears across selected AI discovery tests. Results are a small sample at a moment in time — we explain the limitations honestly, and never present a single AI answer as proof of how every system will respond.",
+    title: "AI readiness",
+    text: "Whether AI systems can find, read, and cite the business: AI crawler access in robots.txt, llms.txt, business schema, and answer-ready content.",
+  },
+  {
+    icon: ListChecks,
+    title: "Prioritized recommendations",
+    text: "Every check comes with a plain-language fix, ordered by impact — plus two scores: SEO Health and AI Readiness.",
   },
 ];
 
@@ -90,17 +96,17 @@ const STEPS = [
   {
     step: "1",
     title: "Enter Your Website",
-    text: "Start with your business website. No setup, no code, no credit card.",
+    text: "Type in your website address. No account, no email, no credit card.",
   },
   {
     step: "2",
-    title: "Discover Your Opportunities",
-    text: "Review an understandable assessment of website health and online visibility.",
+    title: "See Your Results",
+    text: "Two scores — SEO Health and AI Readiness — with every check explained in plain language, on screen.",
   },
   {
     step: "3",
     title: "Take Action",
-    text: "Get prioritized recommendations that help you decide what to improve next.",
+    text: "A prioritized list of fixes, ordered by impact, with a PDF report you can keep or hand to whoever runs your website.",
   },
 ];
 
@@ -131,13 +137,10 @@ export default function HomePage() {
         title="See where your business stands. Discover where it can go."
         description={SUPPORTING_COPY}
         size="display"
-        note="No credit card required. Start with your website."
+        note={AUDIT_MICROCOPY}
         actions={
           <>
-            <Button href="/audit">
-              Run Your Free Audit
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
+            <AuditCta size="lg" />
             <Button href="/intelligence" variant="secondary">
               Explore Intelligence
             </Button>
@@ -148,7 +151,14 @@ export default function HomePage() {
           <DashboardMock />
           <p className="mt-3 text-center text-xs text-muted">
             Demonstration dashboard with sample data for a fictional
-            business. Not a measurement of any real website.
+            business. Not a measurement of any real website.{" "}
+            <Link
+              href="/audit"
+              className="font-medium text-glacier underline decoration-mist underline-offset-2 hover:text-deep"
+            >
+              See a sample audit
+            </Link>
+            .
           </p>
         </div>
       </PageHero>
@@ -190,37 +200,68 @@ export default function HomePage() {
           <div>
             <h3 className="type-h3 text-white">Sound familiar?</h3>
             <p className="mt-1 text-sm leading-relaxed text-ondark">
-              A free audit answers all five — in minutes, in plain language.
+              A free audit answers all five — in plain language, with your
+              results on screen.
             </p>
           </div>
-          <Button href="/audit" variant="onDark" className="shrink-0">
-            Run Your Free Audit
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
+          <AuditCta variant="onDark" className="shrink-0" />
         </div>
       </Section>
 
-      {/* 3. Capabilities */}
+      {/* 3. What the free audit checks (methodology + limits) */}
       <Section tone="paper" divided>
         <SectionHeading
-          eyebrow="Icepath Intelligence"
-          title="Everything you need to see the bigger picture."
-          description="Four views of the same question: how does your business show up online, and what should you do about it?"
+          eyebrow="The free audit"
+          title="What the free audit checks."
+          description="The live analyzer reads your public page and scores it against a fixed checklist — the same checks, the same way, for every website. No account, no email, nothing to install."
         />
         <ul className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2">
-          {CAPABILITIES.map((cap) => (
-            <li key={cap.title} className="border-t-2 border-navy pt-6">
-              <cap.icon
+          {AUDIT_CHECKS.map((check) => (
+            <li key={check.title} className="border-t-2 border-navy pt-6">
+              <check.icon
                 className="h-6 w-6 text-glacier"
                 aria-hidden="true"
               />
-              <h3 className="type-h3 mt-4 text-navy">{cap.title}</h3>
+              <h3 className="type-h3 mt-4 text-navy">{check.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-body">
-                {cap.text}
+                {check.text}
               </p>
             </li>
           ))}
         </ul>
+        <div className="mt-12 flex items-start gap-3 rounded-2xl border border-line bg-white p-6">
+          <Compass
+            className="mt-0.5 h-5 w-5 shrink-0 text-glacier"
+            aria-hidden="true"
+          />
+          <div className="text-sm leading-relaxed text-body">
+            <p>
+              <span className="font-semibold text-navy">
+                How to read the results:
+              </span>{" "}
+              the scores measure your page against widely used best
+              practices at the time of the scan. They are guidance, not a
+              prediction — results depend on Google, the AI platforms, your
+              market, and your competition, and no tool can promise
+              rankings, traffic, or citations. AI answers also change from
+              day to day, so treat any single AI result as a moment in
+              time, not a verdict.
+            </p>
+            <p className="mt-3">
+              <span className="font-semibold text-navy">
+                What happens next:
+              </span>{" "}
+              enter your website address and your results appear on
+              screen. Nothing is emailed to you, because nothing is asked
+              of you — and no follow-up is possible, because no contact
+              details are collected.
+            </p>
+          </div>
+        </div>
+        <div className="mt-8 text-center">
+          <AuditCta size="lg" />
+          <p className="mt-3 text-sm text-muted">{AUDIT_MICROCOPY}</p>
+        </div>
       </Section>
 
       {/* 4. How it works */}
@@ -255,10 +296,16 @@ export default function HomePage() {
         <SectionHeading
           eyebrow="Product preview"
           title="See the product before you commit to anything."
-          description="An interactive preview of Icepath Intelligence. Select a section to explore. All figures are illustrative sample data."
+          description="An interactive preview of Icepath Intelligence, the ongoing monitoring now being built. All figures are illustrative sample data. The free audit gives you the first version of this picture today."
         />
         <div className="mx-auto mt-12 max-w-5xl">
           <DashboardPreview />
+        </div>
+        <div className="mt-10 text-center">
+          <AuditCta size="lg" />
+          <p className="mt-3 text-sm text-muted">
+            See your own numbers. {AUDIT_MICROCOPY}
+          </p>
         </div>
       </Section>
 
@@ -308,7 +355,7 @@ export default function HomePage() {
             <span className="font-semibold text-navy">
               An honest promise:
             </span>{" "}
-            Icepath never promises guaranteed rankings, traffic, leads, or
+            Icepath makes no promises about rankings, traffic, leads, or
             AI recommendations. What it promises is a clearer picture of
             where you stand, and a sensible order for what to do next.
           </p>
@@ -326,14 +373,14 @@ export default function HomePage() {
               Start with a clearer understanding of your online presence.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Button href="/audit" variant="onDark">
-                Run Your Free Audit
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-              <Button href="/pricing" variant="ghostOnDark">
-                See pricing
+              <AuditCta variant="onDark" />
+              <Button href="/audit" variant="ghostOnDark">
+                See a sample audit
               </Button>
             </div>
+            <p className="mt-4 text-sm text-ondark-muted">
+              {AUDIT_MICROCOPY}
+            </p>
           </div>
         </Container>
       </section>
