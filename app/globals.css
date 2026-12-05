@@ -6,91 +6,51 @@
 }
 
 /**
- * Icepath design tokens.
- *
- * COLOR USAGE RULE (enforced across the site):
- * - Navy / Ink: headings, wordmark, primary buttons, dark surfaces.
- * - Brand blues (#68B0E8 / #2E7FC2 / #398DD6): interactive elements and
- *   data accents ONLY (links, active states, chart series, focus rings).
- *   Never decorative fills, icon washes, or gradient backgrounds.
- * - Body / Mut: body copy is brand Slate; secondary and caption copy is
- *   brand Mid. No other gray ramp values for text.
- * - Frost / Paper: section backgrounds, alternating white / paper with a
- *   hairline (border-line) between paper sections. Mist is reserved for
- *   chart tracks and the lightest data fills.
- * - Line #E3EBF3: every hairline, card border, and divider.
- * - Amber / red appear only for functional states: warnings and errors.
- *
- * RADIUS RULE: cards, forms, and panels are rounded-2xl; buttons and
- * inputs are rounded-lg; pills and chips are rounded-full. The navy CTA
- * band is the single rounded-3xl exception.
- *
- * SHADOW RULE: shadow-card for resting cards, shadow-raised for product
- * shells and menus. No hover shadows — hover states are color-only, and
- * only on elements that are actually interactive.
+ * Icepath services site.
+ * Slate (#94A3B8) is for text on night and panel only. On snow and white,
+ * secondary copy uses Quiet so it stays above WCAG AA.
  */
 @theme {
-  --color-brand: #68b0e8;
-  --color-glacier: #2e7fc2;
-  --color-bright: #398dd6;
-  --color-navy: #102b49;
-  --color-deep: #173d63;
-  --color-water: #0e3a5d;
-  --color-ink: #101a24;
-  --color-charcoal: #182433;
-  --color-frost: #eaf4fc;
-  --color-mist: #d9eaf7;
-  --color-paper: #f7fafc;
-  --color-line: #e3ebf3;
+  --color-night: #0b1220;
+  --color-panel: #101c2b;
+  --color-ice: #75bfff;
+  --color-mist: #b7deff;
+  /* Glacier is ice darkened for text and icons on snow and white. */
+  --color-glacier: #1565a8;
+  --color-snow: #f5f8fc;
+  --color-slate: #94a3b8;
+  --color-ink: #101827;
+  --color-quiet: #546378;
+  --color-hairline: #e3eaf2;
+  --color-error: #b91c1c;
 
-  /* Semantic text tones. */
-  --color-body: #64748b;
-  --color-muted: #7a8ca0;
-  --color-ondark: #cbd5e1;
-  --color-ondark-muted: #94a3b8;
-  --color-error: #dc2626;
-
-  /* Shadow language. */
-  --shadow-card: 0 1px 2px rgb(16 43 73 / 0.06), 0 1px 3px rgb(16 43 73 / 0.04);
-  --shadow-raised:
-    0 24px 48px -16px rgb(16 43 73 / 0.18),
-    0 8px 16px -8px rgb(16 43 73 / 0.08);
+  --shadow-card: 0 1px 2px rgb(11 18 32 / 0.04), 0 8px 24px -12px rgb(11 18 32 / 0.12);
 }
 
-/* Fluid type scale. Display sizes tighten tracking as they grow;
-   body sizes keep comfortable line heights. */
 .type-display {
-  font-size: clamp(2.75rem, 6vw, 3.75rem);
+  font-size: clamp(2.6rem, 5.4vw, 4.25rem);
   line-height: 1.05;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   font-weight: 600;
 }
 
 .type-h1 {
-  font-size: clamp(2.25rem, 4.5vw, 3rem);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   font-weight: 600;
 }
 
 .type-h2 {
-  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
   line-height: 1.15;
-  letter-spacing: -0.015em;
-  font-weight: 600;
-}
-
-.type-h3 {
-  font-size: 1.25rem;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
   font-weight: 600;
 }
 
 .type-lead {
   font-size: 1.125rem;
   line-height: 1.7;
-  font-weight: 400;
 }
 
 html {
@@ -98,19 +58,22 @@ html {
 }
 
 body {
-  background: #fff;
-  color: var(--color-ink);
+  background: #f5f8fc;
+  color: #101827;
 }
 
 ::selection {
-  background: var(--color-mist);
-  color: var(--color-navy);
+  background: #b7deff;
+  color: #0b1220;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-glacier);
+  outline: 2px solid #75bfff;
   outline-offset: 2px;
-  border-radius: 4px;
+}
+
+summary::-webkit-details-marker {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

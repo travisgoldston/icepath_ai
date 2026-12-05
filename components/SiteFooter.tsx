@@ -1,82 +1,81 @@
 import Link from "next/link";
-import { LogoLockup } from "./SiteHeader";
+import Logo from "./Logo";
 import { Container } from "./ui";
 import {
   COPYRIGHT_YEAR,
-  FOOTER_COMPANY_LINKS,
-  FOOTER_PRODUCT_LINKS,
-  FOOTER_RESOURCE_LINKS,
+  LEGAL_NAME,
+  SERVICE_LINKS,
   TAGLINE,
+  publicContactEmail,
 } from "@/lib/site";
 
-function FooterColumn({
-  heading,
-  links,
-}: {
-  heading: string;
-  links: { label: string; href: string; external?: boolean }[];
-}) {
-  return (
-    <div>
-      <h2 className="text-sm font-semibold tracking-wide text-white uppercase">
-        {heading}
-      </h2>
-      <ul className="mt-4 space-y-2.5">
-        {links.map((link) =>
-          link.external ? (
-            <li key={link.label}>
-              <a
-                href={link.href}
-                className="text-sm text-ondark transition-colors duration-200 hover:text-white"
-              >
-                {link.label}
-              </a>
-            </li>
-          ) : (
-            <li key={link.label}>
-              <Link
-                href={link.href}
-                className="text-sm text-ondark transition-colors duration-200 hover:text-white"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ),
-        )}
-      </ul>
-    </div>
-  );
-}
-
 export default function SiteFooter() {
-  const year = COPYRIGHT_YEAR;
+  const email = publicContactEmail();
   return (
-    <footer className="bg-navy text-ondark">
-      <Container className="py-16 sm:py-20">
-        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+    <footer className="border-t border-white/10 bg-night text-slate">
+      <Container className="py-16">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <LogoLockup dark />
-            <p className="mt-4 text-sm font-semibold tracking-[0.18em] text-brand">
-              {TAGLINE}
-            </p>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-ondark">
-              Practical software that helps small and midsize businesses
-              understand where they stand online and decide what to do next.
+            <Logo />
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-snow">{TAGLINE}</p>
+            <p className="mt-3 max-w-xs text-sm leading-relaxed">
+              Websites, local visibility, and digital systems for service businesses.
             </p>
           </div>
-          <FooterColumn heading="Product" links={FOOTER_PRODUCT_LINKS} />
-          <FooterColumn heading="Company" links={FOOTER_COMPANY_LINKS} />
-          <FooterColumn heading="Resources" links={FOOTER_RESOURCE_LINKS} />
+          <div>
+            <h2 className="text-xs font-semibold tracking-[0.16em] text-snow uppercase">
+              Services
+            </h2>
+            <ul className="mt-4 space-y-2.5">
+              {SERVICE_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-sm hover:text-snow">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h2 className="text-xs font-semibold tracking-[0.16em] text-snow uppercase">
+              Company
+            </h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
+                <Link href="/about" className="hover:text-snow">
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-snow">
+                  Contact
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy" className="hover:text-snow">
+                  Privacy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms" className="hover:text-snow">
+                  Terms
+                </Link>
+              </li>
+              {email ? (
+                <li>
+                  <a href={`mailto:${email}`} className="hover:text-snow">
+                    {email}
+                  </a>
+                </li>
+              ) : null}
+            </ul>
+          </div>
         </div>
-
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <p>Copyright {year} Icepath. All rights reserved.</p>
+        <div className="mt-12 border-t border-white/10 pt-6 text-sm">
           <p>
-            Social profiles coming soon.{" "}
-            <span className="text-ondark-muted">
-              Follow along at icepath.ai for now.
-            </span>
+            © {COPYRIGHT_YEAR} {LEGAL_NAME}. All rights reserved.
           </p>
+          <p className="mt-1">Icepath is the brand. {LEGAL_NAME} is the company behind it.</p>
         </div>
       </Container>
     </footer>

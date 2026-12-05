@@ -1,43 +1,55 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import ContactForm from "@/components/ContactForm";
-import { AuditCta, PageHero } from "@/components/ui";
-import { AUDIT_MICROCOPY } from "@/lib/site";
+import { Container, Eyebrow } from "@/components/ui";
+import { publicContactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Get in touch with Icepath. A demonstration contact form — messages are not delivered yet.",
+    "Request a free website review from Icepath. Tell us about the business and the service you need. The form sends a message only when email delivery is connected.",
+  alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact | Icepath",
-    description: "Get in touch with Icepath.",
+    description: "Request a free website review. Tell us what the business needs online.",
     url: "https://icepath.ai/contact",
     type: "website",
   },
 };
 
 export default function ContactPage() {
+  const email = publicContactEmail();
   return (
-    <PageHero
-      eyebrow="Contact"
-      title="Contact Icepath."
-      description="Questions about Icepath Intelligence, the free audit, or whether the product fits your business? Send a note."
-    >
-      <div className="mx-auto mt-10 max-w-2xl">
-        <ContactForm />
-      </div>
-      <div className="mx-auto mt-10 max-w-2xl rounded-2xl border border-line bg-white p-6 text-center shadow-card sm:p-8">
-        <h2 className="type-h3 text-navy">
-          Rather start with your website&apos;s numbers?
-        </h2>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-body">
-          The free audit needs no email and shows your results on screen —
-          faster than waiting on a reply.
-        </p>
-        <div className="mt-5">
-          <AuditCta />
+    <section className="bg-snow">
+      <Container className="py-16 sm:py-24">
+        <div className="grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+          <div>
+            <Eyebrow tone="quiet">Contact</Eyebrow>
+            <h1 className="type-h1 mt-4 text-balance text-ink">Get a free website review.</h1>
+            <p className="type-lead mt-4 text-quiet">
+              Tell us about the business, the site you have, and what you want to be easier.
+              If the work is a fit, the next step is a conversation about scope and price.
+            </p>
+            <ul className="mt-8 space-y-3 text-sm leading-relaxed text-quiet">
+              <li>Website projects start at $1,500.</li>
+              <li>Local visibility is $349 a month.</li>
+              <li>Website care is $149 a month.</li>
+            </ul>
+            {email ? (
+              <p className="mt-8 text-sm text-quiet">
+                Or email{" "}
+                <a href={`mailto:${email}`} className="font-semibold text-ink underline underline-offset-2">
+                  {email}
+                </a>
+                .
+              </p>
+            ) : null}
+          </div>
+          <Suspense fallback={<div className="h-96 rounded-2xl border border-hairline bg-white" />}>
+            <ContactForm />
+          </Suspense>
         </div>
-        <p className="mt-3 text-sm text-muted">{AUDIT_MICROCOPY}</p>
-      </div>
-    </PageHero>
+      </Container>
+    </section>
   );
 }

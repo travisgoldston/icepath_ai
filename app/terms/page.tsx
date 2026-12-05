@@ -1,100 +1,90 @@
 import type { Metadata } from "next";
-import { Scale } from "lucide-react";
-import { Section } from "@/components/ui";
+import { Container } from "@/components/ui";
+import { LEGAL_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "Draft terms of service for Icepath. Requires legal review before publication.",
+    "Terms for using the Icepath website. Services are agreed in a separate proposal. Prices on the site are starting points, and rankings are not guaranteed.",
+  alternates: { canonical: "/terms" },
   openGraph: {
     title: "Terms of Service | Icepath",
-    description: "Draft terms of service. Requires legal review.",
+    description:
+      "Terms for icepath.ai, operated by Icepath Development, LLC. Project work is covered by a separate agreement.",
     url: "https://icepath.ai/terms",
     type: "website",
   },
 };
 
-const SECTIONS = [
-  {
-    title: "Acceptance of terms",
-    body: "Placeholder text. State that using the website or product means accepting these terms, and what happens if a user does not accept them.",
-  },
-  {
-    title: "The service",
-    body: "Placeholder text. Describe the service accurately: a free website audit demonstration, and — once launched — an ongoing monitoring subscription. State what the service does and does not do, including that it makes no promises about rankings, traffic, leads, or AI recommendations.",
-  },
-  {
-    title: "Free audit",
-    body: "Placeholder text. Describe the free audit: one-time, no payment required, results are informational, and sample or demonstration results are labeled as such.",
-  },
-  {
-    title: "Accounts and access",
-    body: "Placeholder text. Describe account creation, sign-in, eligibility, and the account holder's responsibility for keeping credentials safe. To be completed when authentication exists.",
-  },
-  {
-    title: "Subscriptions and billing",
-    body: "Placeholder text. Describe pricing, billing cycle, renewal, cancellation, and refunds for the paid plan. To be completed when Stripe or another payment processor is connected. No payment is accepted today.",
-  },
-  {
-    title: "Acceptable use",
-    body: "Placeholder text. Describe prohibited uses: submitting websites the user has no right to analyze, abuse of the service, attempts to disrupt the service, and unlawful use.",
-  },
-  {
-    title: "Intellectual property",
-    body: "Placeholder text. State who owns the website content, reports, and software, and what license — if any — users receive to use reports for their own business.",
-  },
-  {
-    title: "Disclaimers",
-    body: "Placeholder text. State that audit results and recommendations are informational, that search and AI results change constantly, and that no outcome is promised.",
-  },
-  {
-    title: "Limitation of liability",
-    body: "Placeholder text. To be drafted by counsel. Do not publish liability caps or exclusions without legal review.",
-  },
-  {
-    title: "Changes to these terms",
-    body: "Placeholder text. Describe how changes are communicated and when they take effect.",
-  },
-  {
-    title: "Governing law",
-    body: "Placeholder text. To be set by counsel based on where Icepath is organized and operates.",
-  },
-];
-
 export default function TermsPage() {
   return (
-    <Section size="narrow">
-      <div className="rounded-2xl border border-amber-300 bg-amber-50 p-5">
-        <p className="flex items-start gap-2.5 text-sm leading-relaxed text-amber-900">
-          <Scale className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>
-            <span className="font-semibold">
-              DRAFT — requires legal review.
-            </span>{" "}
-            This page is placeholder content. It is not a valid terms of
-            service and must be reviewed by a qualified attorney before
-            Icepath accepts paying customers.
-          </span>
+    <section className="bg-snow">
+      <Container size="narrow" className="py-16 sm:py-24">
+        <h1 className="type-h1 text-ink">Terms of Service</h1>
+        <p className="mt-3 text-sm text-quiet">
+          {LEGAL_NAME}. Last updated December 5, 2026.
         </p>
-      </div>
-
-      <h1 className="type-h1 mt-10 text-navy">Terms of Service</h1>
-      <p className="mt-3 text-sm text-muted">
-        Last updated: not yet published. Effective date to be set on legal
-        approval.
-      </p>
-
-      <div className="mt-10 space-y-8">
-        {SECTIONS.map((s) => (
-          <section key={s.title}>
-            <h2 className="text-lg font-semibold text-navy">{s.title}</h2>
-            <p className="mt-2 text-sm leading-relaxed text-body">{s.body}</p>
-            <p className="mt-2 text-xs font-semibold tracking-wide text-amber-700 uppercase">
-              Requires legal review
+        <div className="mt-10 space-y-8 text-sm leading-relaxed text-quiet">
+          <section>
+            <h2 className="text-lg font-semibold text-ink">The site and the work</h2>
+            <p className="mt-2">
+              Icepath is the brand. {LEGAL_NAME} operates this website. The pages describe
+              services. Hiring Icepath happens in a separate proposal or agreement, which
+              controls the price, the scope, and the schedule. If that agreement and these terms
+              disagree about a project, the agreement wins.
             </p>
           </section>
-        ))}
-      </div>
-    </Section>
+          <section>
+            <h2 className="text-lg font-semibold text-ink">Prices on this site</h2>
+            <p className="mt-2">
+              Dollar amounts are starting points. They are not a quote. Hosting bills, domain
+              registration, third-party software, and unlimited revisions are outside those
+              starting prices unless a proposal includes them. Nothing is owed, and no work
+              begins, until both sides accept a written scope.
+            </p>
+          </section>
+          <section>
+            <h2 className="text-lg font-semibold text-ink">What we do not promise</h2>
+            <p className="mt-2">
+              Icepath does not guarantee search rankings, map positions, traffic, leads, or
+              revenue. Local visibility is a defined set of tasks and a monthly report. Results
+              depend on the market, the competitors, and the platforms involved.
+            </p>
+          </section>
+          <section>
+            <h2 className="text-lg font-semibold text-ink">Ownership</h2>
+            <p className="mt-2">
+              After a website project is paid as the agreement describes, you own the pages and
+              the design delivered for that project. Your domain, hosting account, and
+              third-party subscriptions should be in your name. Tools Icepath uses to run its
+              own business stay with Icepath.
+            </p>
+          </section>
+          <section>
+            <h2 className="text-lg font-semibold text-ink">Using the site</h2>
+            <p className="mt-2">
+              Do not misuse the contact form, attempt to disrupt the site, or submit information
+              you do not have the right to send. The pages are for learning about the services.
+              They are not professional legal, financial, or engineering advice for a job site.
+            </p>
+          </section>
+          <section>
+            <h2 className="text-lg font-semibold text-ink">The website itself</h2>
+            <p className="mt-2">
+              icepath.ai is provided as a marketing site. Pages can change, and a feature such as
+              the inquiry form works only when delivery is connected. {LEGAL_NAME} is not liable
+              for decisions you make solely from reading these pages.
+            </p>
+          </section>
+          <section>
+            <h2 className="text-lg font-semibold text-ink">Law</h2>
+            <p className="mt-2">
+              These terms follow the laws that apply to {LEGAL_NAME}, without a conflict-of-law
+              detour. A project agreement can name its own venue.
+            </p>
+          </section>
+        </div>
+      </Container>
+    </section>
   );
 }

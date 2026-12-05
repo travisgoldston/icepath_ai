@@ -1,180 +1,267 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, Info } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { buttonClasses } from "./ui";
 import {
-  buttonClasses,
-  fieldClassName,
-  FieldError,
-} from "./ui";
+  INQUIRY_SERVICES,
+  validateInquiry,
+  type InquiryInput,
+  type InquiryService,
+} from "@/lib/site";
 
-type Fields = { name: string; email: string; company: string; message: string };
-type Errors = Partial<Record<keyof Fields, string>>;
+const EMPTY: InquiryInput = {
+  name: "",
+  business: "",
+  email: "",
+  phone: "",
+  website: "",
+  service: "",
+  message: "",
+};
 
-/**
- * Contact form demonstration. No backend exists: submitting shows an
- * honest demo state and nothing is delivered anywhere.
- */
+const FIELD =
+  "mt-1.5 w-full rounded-lg border border-hairline bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-quiet";
+
+function serviceFromQuery(value: string | null): InquiryService | "" {
+  if (value === "websites") return "Website development";
+  if (value === "local-seo") return "Local visibility";
+  if (value === "website-care") return "Website care";
+  return "";
+}
+
 export default function ContactForm() {
-  const [fields, setFields] = useState<Fields>({
-    name: "",
-    email: "",
-    company: "",
-    message: "",
-  });
-  const [errors, setErrors] = useState<Errors>({});
-  const [done, setDone] = useState(false);
+  const params = useSearchParams();
+  const preset = serviceFromQuery(params.get("service"));
+  const [fields, setFields] = useState<InquiryInput>({ ...EMPTY, service: preset });
+  const [errors, setErrors] = useState<Partial<Record<keyof InquiryInput, string>>>({});
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
-  function set<K extends keyof Fields>(key: K, value: string) {
-    setFields((f) => ({ ...f, [key]: value }));
+  function set<K extends keyof InquiryInput>(key: K, value: string) {
+    setFields((current) => ({ ...current, [key]: value }));
   }
 
-  function submit(e: React.FormEvent) {
-    e.preventDefault();
-    const next: Errors = {};
-    if (!fields.name.trim()) next.name = "Enter your name.";
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())) {
-      next.email = "Enter a valid business email address.";
-    }
-    if (!fields.message.trim()) next.message = "Enter a message.";
+  async function onSubmit(event: React.FormEvent) {
+    event.preventDefault();
+    const next = validateInquiry(fields);
     setErrors(next);
-    if (Object.keys(next).length === 0) setDone(true);
+    if (Object.keys(next).length > 0) {
+      setStatus("idle");
+      return;
+    }
+    setStatus("submitting");
+    setErrorMessage("");
+    const honeypot = (
+      document.getElementById("company-fax") as HTMLInputElement | null
+    )?.value;
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...fields, companyFax: honeypot ?? "" }),
+      });
+      const data = (await response.json()) as { ok?: boolean; error?: string };
+      if (data.ok) {
+        setStatus("success");
+        return;
+      }
+      setStatus("error");
+      setErrorMessage(
+        data.error === "not_configured"
+          ? "This form is not connected to an inbox yet, so the message was not sent and was not stored."
+          : "The message could not be sent. Nothing was delivered. Try again in a moment.",
+      );
+    } catch {
+      setStatus("error");
+      setErrorMessage("The message could not be sent. Check your connection and try again.");
+    }
   }
 
-  if (done) {
+  if (status === "success") {
     return (
-      <div
-        className="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8"
-        role="status"
-      >
-        <p className="flex items-start gap-3 text-base leading-relaxed text-navy">
-          <CheckCircle2
-            className="mt-0.5 h-5 w-5 shrink-0 text-glacier"
-            aria-hidden="true"
-          />
-          <span>
-            <span className="font-semibold">
-              This form is a demonstration.
-            </span>{" "}
-            No message was delivered — Icepath does not have a contact inbox
-            wired up yet. Your words were not sent or stored anywhere.
-          </span>
+      <div className="rounded-2xl border border-hairline bg-white p-6 shadow-card sm:p-8" role="status">
+        <h2 className="text-xl font-semibold text-ink">Message sent.</h2>
+        <p className="mt-2 text-sm leading-relaxed text-quiet">
+          We have it, and we will reply by email. If the project is a fit, the next step is a
+          short conversation about scope.
         </p>
-        <button
-          type="button"
-          onClick={() => {
-            setDone(false);
-            setFields({ name: "", email: "", company: "", message: "" });
-            setErrors({});
-          }}
-          className={buttonClasses("primary", "md", "mt-6")}
-        >
-          Write another message
-        </button>
       </div>
     );
   }
 
   return (
     <form
-      onSubmit={submit}
+      onSubmit={onSubmit}
       noValidate
-      className="rounded-2xl border border-line bg-white p-6 shadow-card sm:p-8"
+      className="rounded-2xl border border-hairline bg-white p-6 shadow-card sm:p-8"
     >
-      <p className="flex items-start gap-2.5 rounded-xl bg-frost p-4 text-sm leading-relaxed text-deep">
-        <Info className="mt-0.5 h-4 w-4 shrink-0 text-glacier" aria-hidden="true" />
-        <span>
-          This form is a demonstration. Messages are not delivered yet — no
-          backend is connected.
-        </span>
-      </p>
-
-      <div className="mt-6 grid gap-5 sm:grid-cols-2">
-        <div>
-          <label htmlFor="contact-name" className="text-sm font-medium text-navy">
-            Name
-          </label>
-          <input
-            id="contact-name"
-            name="name"
-            type="text"
-            autoComplete="name"
-            value={fields.name}
-            onChange={(e) => set("name", e.target.value)}
-            aria-invalid={errors.name ? true : undefined}
-            aria-describedby={errors.name ? "contact-name-error" : undefined}
-            placeholder="Your full name"
-            className={fieldClassName}
-          />
-          {errors.name ? (
-            <FieldError id="contact-name-error">{errors.name}</FieldError>
-          ) : null}
-        </div>
-
-        <div>
-          <label htmlFor="contact-email" className="text-sm font-medium text-navy">
-            Business email
-          </label>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            autoComplete="email"
-            value={fields.email}
-            onChange={(e) => set("email", e.target.value)}
-            aria-invalid={errors.email ? true : undefined}
-            aria-describedby={errors.email ? "contact-email-error" : undefined}
-            placeholder="you@yourbusiness.com"
-            className={fieldClassName}
-          />
-          {errors.email ? (
-            <FieldError id="contact-email-error">{errors.email}</FieldError>
-          ) : null}
-        </div>
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="company-fax">Leave this blank</label>
+        <input id="company-fax" name="companyFax" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="mt-5">
-        <label htmlFor="contact-company" className="text-sm font-medium text-navy">
-          Company <span className="font-normal text-muted">(optional)</span>
-        </label>
-        <input
-          id="contact-company"
-          name="company"
-          type="text"
+      {status === "error" ? (
+        <p role="alert" className="mb-5 rounded-lg bg-red-50 px-3 py-2 text-sm text-error">
+          {errorMessage}
+        </p>
+      ) : null}
+
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field
+          id="inquiry-name"
+          label="Name"
+          value={fields.name}
+          error={errors.name}
+          autoComplete="name"
+          onChange={(value) => set("name", value)}
+        />
+        <Field
+          id="inquiry-business"
+          label="Business name"
+          value={fields.business}
+          error={errors.business}
           autoComplete="organization"
-          value={fields.company}
-          onChange={(e) => set("company", e.target.value)}
-          placeholder="Your business name"
-          className={fieldClassName}
+          onChange={(value) => set("business", value)}
+        />
+        <Field
+          id="inquiry-email"
+          label="Email"
+          type="email"
+          value={fields.email}
+          error={errors.email}
+          autoComplete="email"
+          onChange={(value) => set("email", value)}
+        />
+        <Field
+          id="inquiry-phone"
+          label="Phone"
+          optional
+          type="tel"
+          value={fields.phone}
+          error={errors.phone}
+          autoComplete="tel"
+          onChange={(value) => set("phone", value)}
         />
       </div>
 
       <div className="mt-5">
-        <label htmlFor="contact-message" className="text-sm font-medium text-navy">
-          Message
+        <Field
+          id="inquiry-website"
+          label="Website"
+          optional
+          value={fields.website}
+          error={errors.website}
+          autoComplete="url"
+          placeholder="yourbusiness.com"
+          onChange={(value) => set("website", value)}
+        />
+      </div>
+
+      <div className="mt-5">
+        <label htmlFor="inquiry-service" className="text-sm font-medium text-ink">
+          Service of interest
+        </label>
+        <select
+          id="inquiry-service"
+          name="service"
+          value={fields.service}
+          onChange={(event) => set("service", event.target.value)}
+          aria-invalid={errors.service ? true : undefined}
+          aria-describedby={errors.service ? "inquiry-service-error" : undefined}
+          className={FIELD}
+        >
+          <option value="">Choose one</option>
+          {INQUIRY_SERVICES.map((service) => (
+            <option key={service} value={service}>
+              {service}
+            </option>
+          ))}
+        </select>
+        {errors.service ? (
+          <p id="inquiry-service-error" role="alert" className="mt-1.5 text-sm text-error">
+            {errors.service}
+          </p>
+        ) : null}
+      </div>
+
+      <div className="mt-5">
+        <label htmlFor="inquiry-message" className="text-sm font-medium text-ink">
+          What do you need?
         </label>
         <textarea
-          id="contact-message"
+          id="inquiry-message"
           name="message"
           rows={5}
           value={fields.message}
-          onChange={(e) => set("message", e.target.value)}
+          onChange={(event) => set("message", event.target.value)}
           aria-invalid={errors.message ? true : undefined}
-          aria-describedby={errors.message ? "contact-message-error" : undefined}
-          placeholder="What would you like to talk about?"
-          className={`${fieldClassName} resize-y`}
+          aria-describedby={errors.message ? "inquiry-message-error" : undefined}
+          placeholder="The services you offer, the site you have now, and what you want to change."
+          className={`${FIELD} resize-y`}
         />
         {errors.message ? (
-          <FieldError id="contact-message-error">{errors.message}</FieldError>
+          <p id="inquiry-message-error" role="alert" className="mt-1.5 text-sm text-error">
+            {errors.message}
+          </p>
         ) : null}
       </div>
 
       <button
         type="submit"
-        className={buttonClasses("primary", "md", "mt-6 w-full sm:w-auto")}
+        className={buttonClasses("primary", "mt-6 w-full sm:w-auto")}
+        disabled={status === "submitting"}
       >
-        Send message
+        {status === "submitting" ? "Sending…" : "Send inquiry"}
       </button>
     </form>
+  );
+}
+
+function Field({
+  id,
+  label,
+  value,
+  error,
+  onChange,
+  optional = false,
+  type = "text",
+  autoComplete,
+  placeholder,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  error?: string;
+  onChange: (value: string) => void;
+  optional?: boolean;
+  type?: string;
+  autoComplete?: string;
+  placeholder?: string;
+}) {
+  return (
+    <div>
+      <label htmlFor={id} className="text-sm font-medium text-ink">
+        {label}{" "}
+        {optional ? <span className="font-normal text-quiet">(optional)</span> : null}
+      </label>
+      <input
+        id={id}
+        name={id}
+        type={type}
+        value={value}
+        autoComplete={autoComplete}
+        placeholder={placeholder}
+        onChange={(event) => onChange(event.target.value)}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-error` : undefined}
+        className={FIELD}
+      />
+      {error ? (
+        <p id={`${id}-error`} role="alert" className="mt-1.5 text-sm text-error">
+          {error}
+        </p>
+      ) : null}
+    </div>
   );
 }

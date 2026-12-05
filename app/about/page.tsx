@@ -1,170 +1,97 @@
 import type { Metadata } from "next";
-import {
-  Compass,
-  Eye,
-  HeartHandshake,
-  ShieldCheck,
-} from "lucide-react";
-import {
-  AuditCta,
-  Container,
-  PageHero,
-  Section,
-  SectionHeading,
-} from "@/components/ui";
-import { AUDIT_MICROCOPY, TAGLINE } from "@/lib/site";
+import { Button, Container, Eyebrow, Section } from "@/components/ui";
+import { LEGAL_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Icepath exists to make powerful technology more useful and accessible to the businesses that need it most.",
+    "Icepath is a small digital development company. Direct work, practical systems, and no agency overhead. Icepath Development, LLC is the company behind the brand.",
+  alternates: { canonical: "/about" },
   openGraph: {
     title: "About | Icepath",
     description:
-      "Icepath exists to make powerful technology more useful and accessible to the businesses that need it most.",
+      "A small, independently operated digital partner for service businesses. The brand is Icepath. The company is Icepath Development, LLC.",
     url: "https://icepath.ai/about",
     type: "website",
   },
 };
 
-const VALUES = [
+const POINTS = [
   {
-    icon: Eye,
-    title: "Long-term thinking",
-    text: "We build for the business you will be in five years, not for this quarter's launch announcement.",
+    title: "Direct collaboration",
+    text: "You talk to the person doing the work. There is no account layer between the question and the answer.",
   },
   {
-    icon: Compass,
-    title: "Simplicity",
-    text: "If a business owner needs a translator to use the tool, the tool has failed. Plain language is a feature.",
+    title: "Practical systems",
+    text: "The job is a site people trust, a listing that matches the business, and a way to capture the next inquiry. Not a stack of tools you will not use.",
   },
   {
-    icon: HeartHandshake,
-    title: "Usefulness",
-    text: "Software earns its place by helping a real decision. Everything else is decoration.",
+    title: "Lean on purpose",
+    text: "Fixed projects and small monthly plans. Capacity stays limited so the work stays specific.",
   },
   {
-    icon: ShieldCheck,
-    title: "Responsible technology",
-    text: "AI results are reported with their limits attached. We would rather understate a result than overpromise one.",
-  },
-];
-
-const ROADMAP = [
-  {
-    title: "Icepath Intelligence — now",
-    status: "First product",
-    statusTone: "current" as const,
-    text: "Website health, search performance, competitor position, and AI visibility for small and midsize businesses. Start with the free audit; ongoing monitoring follows.",
-  },
-  {
-    title: "Business automation — later",
-    status: "Future direction",
-    statusTone: "future" as const,
-    text: "Practical automation built on the same measurement: follow up on what the data shows, not on hunches. Direction only — nothing is promised or dated.",
-  },
-  {
-    title: "Analytics — later",
-    status: "Future direction",
-    statusTone: "future" as const,
-    text: "Deeper reporting that connects visibility to business outcomes, built only after the measurement foundation is proven with real customers.",
+    title: "A relationship that can last",
+    text: "A website can be a one-time project. Care and local visibility are there when you want the same person to keep looking after it.",
   },
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero
-        eyebrow="About Icepath"
-        title="A clearer path to what's next."
-        description={
-          <>
-            <p>
-              Icepath exists to make powerful technology more useful and
-              accessible to the businesses that need it most.
+      <section className="bg-night text-snow">
+        <Container className="py-20 sm:py-24">
+          <div className="max-w-3xl">
+            <Eyebrow>About</Eyebrow>
+            <h1 className="type-h1 mt-4 text-balance">A clearer digital foundation, without the agency.</h1>
+            <p className="type-lead mt-5 text-slate">
+              Icepath is a small, independently operated digital development company. The work is
+              websites, local visibility, and the systems that keep a service business easy to
+              find and easy to contact.
             </p>
-            <p className="mt-4">
-              We believe better decisions begin with better information. Our
-              goal is to build practical tools that help businesses
-              understand their opportunities, take meaningful action, and
-              grow with confidence.
-            </p>
-          </>
-        }
-        footnote={
-          <p className="text-sm font-semibold tracking-[0.18em] text-glacier">
-            {TAGLINE}
-          </p>
-        }
-      />
+          </div>
+        </Container>
+      </section>
 
       <Section>
-        <SectionHeading
-          eyebrow="How we work"
-          title="Four commitments that shape everything we build."
-        />
-        <ul className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-          {VALUES.map((v) => (
-            <li key={v.title} className="border-t border-line pt-6">
-              <v.icon className="h-6 w-6 text-glacier" aria-hidden="true" />
-              <h3 className="type-h3 mt-4 text-navy">{v.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-body">
-                {v.text}
-              </p>
+        <div className="max-w-3xl">
+          <p className="leading-relaxed text-quiet">
+            Service businesses do not need a large marketing department to have a site that holds
+            up and a Google listing that is accurate. They need someone technical who will say
+            what is included, do that work, and leave the accounts in the owner&apos;s name.
+          </p>
+          <p className="mt-4 leading-relaxed text-quiet">
+            That is the practice. The first focus is established local companies in Utah,
+            especially around Salt Lake City: trades, home services, and specialty contractors.
+            The same scope is available anywhere in the United States.
+          </p>
+          <p className="mt-4 leading-relaxed text-quiet">
+            Icepath is the name on the work. {LEGAL_NAME} is the company that contracts it. The
+            site does not publish a headcount, a founding year, or a list of awards, because
+            those are not what the next project depends on.
+          </p>
+        </div>
+        <ul className="mt-14 grid gap-8 sm:grid-cols-2">
+          {POINTS.map((point) => (
+            <li key={point.title} className="border-t border-hairline pt-5">
+              <h2 className="text-lg font-semibold text-ink">{point.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-quiet">{point.text}</p>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section tone="paper" divided>
-        <div className="mx-auto max-w-3xl">
-          <SectionHeading
-            align="left"
-            eyebrow="Where we are headed"
-            title="One brand. Practical software, one product at a time."
-          />
-          <ul className="mt-10 divide-y divide-line border-t border-b border-line">
-            {ROADMAP.map((r) => (
-              <li
-                key={r.title}
-                className="flex flex-wrap items-baseline justify-between gap-2 py-6"
-              >
-                <div className="min-w-0">
-                  <h3 className="font-semibold text-navy">{r.title}</h3>
-                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-body">
-                    {r.text}
-                  </p>
-                </div>
-                <span
-                  className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase ${
-                    r.statusTone === "current"
-                      ? "bg-frost text-glacier"
-                      : "bg-white text-muted ring-1 ring-line"
-                  }`}
-                >
-                  {r.status}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-sm leading-relaxed text-muted">
-            Icepath is the parent brand. Intelligence is the first product.
-            We expand when paying customers prove each step — not before.
-          </p>
-        </div>
-      </Section>
-
-      <section className="bg-white">
-        <Container className="pt-0 pb-20 sm:pb-28">
-          <div className="overflow-hidden rounded-3xl bg-navy px-6 py-14 text-center sm:px-12">
-            <h2 className="type-h2 mx-auto max-w-xl text-balance text-white">
-              See where your business stands.
+      <section className="bg-snow">
+        <Container className="pb-20 sm:pb-28">
+          <div className="rounded-3xl bg-night px-6 py-14 sm:px-12">
+            <h2 className="type-h2 max-w-xl text-balance text-snow">
+              Tell us what the business needs online.
             </h2>
-            <p className="type-lead mx-auto mt-4 max-w-xl text-ondark">
-              Start with a free audit. {AUDIT_MICROCOPY}
+            <p className="mt-4 max-w-xl text-slate">
+              A short note is enough. We will say whether a project, a monthly plan, or neither
+              is the right next step.
             </p>
             <div className="mt-8">
-              <AuditCta variant="onDark" />
+              <Button href="/contact">Get a Free Website Review</Button>
             </div>
           </div>
         </Container>
