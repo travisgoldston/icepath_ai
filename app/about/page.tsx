@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import {
   AuditCta,
-  Container,
+  ClosingBand,
   PageHero,
   Section,
   SectionHeading,
@@ -92,7 +92,7 @@ export default function AboutPage() {
           </>
         }
         footnote={
-          <p className="text-sm font-semibold tracking-[0.18em] text-glacier">
+          <p className="text-sm font-semibold tracking-[0.18em] text-deep">
             {TAGLINE}
           </p>
         }
@@ -138,7 +138,7 @@ export default function AboutPage() {
                 <span
                   className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold tracking-wide uppercase ${
                     r.statusTone === "current"
-                      ? "bg-frost text-glacier"
+                      ? "bg-frost text-deep"
                       : "bg-white text-muted ring-1 ring-line"
                   }`}
                 >
@@ -154,21 +154,13 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      <section className="bg-white">
-        <Container className="pt-0 pb-20 sm:pb-28">
-          <div className="overflow-hidden rounded-3xl bg-navy px-6 py-14 text-center sm:px-12">
-            <h2 className="type-h2 mx-auto max-w-xl text-balance text-white">
-              See where your business stands.
-            </h2>
-            <p className="type-lead mx-auto mt-4 max-w-xl text-ondark">
-              Start with a free audit. {AUDIT_MICROCOPY}
-            </p>
-            <div className="mt-8">
-              <AuditCta variant="onDark" />
-            </div>
-          </div>
-        </Container>
-      </section>
+      <ClosingBand
+        title="See where your business stands."
+        description="Start with a free audit."
+        note={AUDIT_MICROCOPY}
+      >
+        <AuditCta variant="onDark" />
+      </ClosingBand>
     </>
   );
 }

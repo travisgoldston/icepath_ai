@@ -19,7 +19,7 @@ export default function ContactPage() {
   return (
     <PageHero
       eyebrow="Contact"
-      title="Contact Icepath."
+        title="Contact Icepath"
       description="Questions about Icepath Intelligence, the free audit, or whether the product fits your business? Send a note."
     >
       <div className="mx-auto mt-10 max-w-2xl">

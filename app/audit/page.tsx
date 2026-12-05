@@ -32,8 +32,8 @@ export default function AuditPage() {
       }
       note="Free · No email · No account · Results on screen."
     >
-      <div id="sample-audit" className="mx-auto mt-12 max-w-2xl scroll-mt-24">
-        <p className="flex items-start gap-2.5 rounded-xl bg-frost p-4 text-left text-sm leading-relaxed text-deep">
+      <div id="sample-audit" className="mx-auto mt-12 max-w-5xl scroll-mt-24">
+        <p className="mx-auto flex max-w-2xl items-start gap-2.5 rounded-xl bg-frost p-4 text-left text-sm leading-relaxed text-deep">
           <Info
             className="mt-0.5 h-4 w-4 shrink-0 text-glacier"
             aria-hidden="true"
