@@ -45,7 +45,7 @@ export function TrendLine({
       className="h-auto w-full"
       role="img"
       aria-label={label}
-      preserveAspectRatio="none"
+      preserveAspectRatio="xMidYMid meet"
     >
       {gridYs.map((y) => (
         <line
@@ -84,7 +84,7 @@ export function TrendLine({
         y={Math.max(first.y - 10, 12)}
         fontSize="12"
         fontWeight="500"
-        fill="#7a8ca0"
+        fill="#5c6f84"
       >
         {first.value}
       </text>

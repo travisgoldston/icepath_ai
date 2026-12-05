@@ -17,13 +17,19 @@ import {
   AuditCta,
   Button,
   Card,
-  Container,
+  ClosingBand,
   PageHero,
   SampleBadge,
   Section,
   SectionHeading,
 } from "@/components/ui";
 import { AUDIT_MICROCOPY } from "@/lib/site";
+import {
+  AI_VISIBILITY,
+  HEALTH,
+  SEARCH_TREND,
+  TECHNICAL_ISSUES,
+} from "@/lib/sample-data";
 
 export const metadata: Metadata = {
   title: "Icepath Intelligence",
@@ -89,19 +95,71 @@ const EXAMPLE_REPORTS = [
   {
     icon: FileText,
     title: "Website Health Report",
-    text: "Overall score, technical issues by severity, and the five fixes that matter most — written for the business owner, not the developer.",
+    text: "Overall score, technical issues by severity, and the fixes that matter most — written for the business owner, not the developer.",
   },
   {
     icon: Search,
     title: "Search Performance Report",
-    text: "Visibility trend, tracked searches, and local pack presence over time, with the pages behind each movement.",
+    text: "A visibility trend over time, with the pages behind each movement. History is part of monitoring, which is still being built.",
   },
   {
     icon: Radar,
     title: "AI Visibility Report",
-    text: "Prompt-by-prompt results showing mentions, recommendations, and cited sources, with sample size and methodology stated on every page.",
+    text: "Prompt-by-prompt results showing mentions and recommendations, with the sample size and the limits stated on the page.",
   },
 ];
+
+function ReportExcerpt({ title }: { title: string }) {
+  if (title.startsWith("Website")) {
+    const issue = TECHNICAL_ISSUES[0];
+    return (
+      <div className="mt-5 rounded-lg border border-line bg-paper p-4">
+        <p className="flex items-baseline justify-between gap-3 text-sm">
+          <span className="text-muted">Website health</span>
+          <span className="font-semibold text-navy tabular-nums">
+            {HEALTH.overall}
+            <span className="text-xs font-medium text-muted">/100</span>
+          </span>
+        </p>
+        <p className="mt-3 text-sm font-medium text-navy">{issue.title}</p>
+        <p className="mt-0.5 text-xs text-muted">
+          {issue.severity} · {issue.pages}
+        </p>
+      </div>
+    );
+  }
+  if (title.startsWith("Search")) {
+    const first = SEARCH_TREND[0];
+    const last = SEARCH_TREND[SEARCH_TREND.length - 1];
+    return (
+      <div className="mt-5 rounded-lg border border-line bg-paper p-4">
+        <p className="flex items-baseline justify-between gap-3 text-sm">
+          <span className="text-muted">Search score</span>
+          <span className="font-semibold text-navy tabular-nums">
+            {HEALTH.search}
+            <span className="text-xs font-medium text-muted">/100</span>
+          </span>
+        </p>
+        <p className="mt-3 text-sm font-medium text-navy">
+          Sample trend, {first} to {last}
+        </p>
+        <p className="mt-0.5 text-xs text-muted">Across 12 illustrated weeks</p>
+      </div>
+    );
+  }
+  return (
+    <div className="mt-5 rounded-lg border border-line bg-paper p-4">
+      <p className="text-sm font-medium text-navy">
+        Mentioned in {AI_VISIBILITY.mentioned} of {AI_VISIBILITY.promptsTested}{" "}
+        sample prompts
+      </p>
+      <p className="mt-1 text-sm text-body">
+        Recommended in {AI_VISIBILITY.recommended}. Share of voice{" "}
+        {AI_VISIBILITY.shareOfVoice}%.
+      </p>
+    </div>
+  );
+}
 
 export default function IntelligencePage() {
   return (
@@ -131,9 +189,9 @@ export default function IntelligencePage() {
 
       <Section>
         <SectionHeading
-          eyebrow="What it does"
-          title="Four views. One clear picture."
-          description="What ongoing monitoring will track, measured the same way every week. The free audit covers the first checks today."
+          eyebrow="What it covers"
+          title="One picture of the business."
+          description="What ongoing monitoring is being built to track, measured the same way every week. The free audit covers the first checks today."
         />
         <ul className="mt-14 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
@@ -181,7 +239,7 @@ export default function IntelligencePage() {
             </p>
             <div className="mt-6">
               <Button href="/pricing" variant="secondary" className="w-full">
-                See pricing and the waitlist
+                See pricing
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Button>
             </div>
@@ -200,36 +258,14 @@ export default function IntelligencePage() {
             <li key={r.title}>
               <Card className="flex h-full flex-col p-6">
                 <div className="flex items-start justify-between gap-3">
-                  <span className="inline-flex rounded-xl bg-frost p-3">
-                    <r.icon
-                      className="h-6 w-6 text-glacier"
-                      aria-hidden="true"
-                    />
-                  </span>
+                  <r.icon className="h-6 w-6 text-glacier" aria-hidden="true" />
                   <SampleBadge />
                 </div>
                 <h3 className="mt-4 font-semibold text-navy">{r.title}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-body">
                   {r.text}
                 </p>
-                <div
-                  className="mt-5 rounded-lg border border-line bg-paper p-4"
-                  aria-hidden="true"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="h-2 w-24 rounded-full bg-mist" />
-                    <span className="h-2 w-10 rounded-full bg-line" />
-                  </div>
-                  <div className="mt-3 space-y-2">
-                    <div className="h-2 w-full rounded-full bg-line" />
-                    <div className="h-2 w-4/5 rounded-full bg-line" />
-                    <div className="h-2 w-3/5 rounded-full bg-line" />
-                  </div>
-                  <div className="mt-3 flex gap-2">
-                    <span className="h-2 w-14 rounded-full bg-mist" />
-                    <span className="h-2 w-14 rounded-full bg-line" />
-                  </div>
-                </div>
+                <ReportExcerpt title={r.title} />
               </Card>
             </li>
           ))}
@@ -287,21 +323,13 @@ export default function IntelligencePage() {
         </div>
       </Section>
 
-      <section className="bg-white">
-        <Container className="pt-0 pb-20 sm:pb-28">
-          <div className="overflow-hidden rounded-3xl bg-navy px-6 py-14 text-center sm:px-12">
-            <h2 className="type-h2 mx-auto max-w-xl text-balance text-white">
-              Start with a clearer picture.
-            </h2>
-            <p className="type-lead mx-auto mt-4 max-w-xl text-ondark">
-              Run a free audit of your website. {AUDIT_MICROCOPY}
-            </p>
-            <div className="mt-8">
-              <AuditCta variant="onDark" />
-            </div>
-          </div>
-        </Container>
-      </section>
+      <ClosingBand
+        title="Start with a clearer picture."
+        description="Run a free audit of your website."
+        note={AUDIT_MICROCOPY}
+      >
+        <AuditCta variant="onDark" />
+      </ClosingBand>
     </>
   );
 }

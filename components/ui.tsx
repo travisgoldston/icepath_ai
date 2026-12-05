@@ -232,15 +232,58 @@ export function Eyebrow({
 }) {
   if (variant === "pill") {
     return (
-      <p className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold tracking-[0.18em] text-glacier uppercase ring-1 ring-line">
+      <p className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold tracking-[0.18em] text-deep uppercase ring-1 ring-line">
         {children}
       </p>
     );
   }
   return (
-    <p className="text-xs font-semibold tracking-[0.18em] text-glacier uppercase">
+    <p className="text-xs font-semibold tracking-[0.18em] text-deep uppercase">
       {children}
     </p>
+  );
+}
+
+/**
+ * The closing band used at the end of primary pages. One navy panel,
+ * one primary action, optional plain-language note.
+ */
+export function ClosingBand({
+  title,
+  description,
+  note,
+  children,
+}: {
+  title: string;
+  description?: ReactNode;
+  note?: ReactNode;
+  children?: ReactNode;
+}) {
+  return (
+    <section className="bg-white">
+      <Container className="pt-0 pb-20 sm:pb-28">
+        <div className="overflow-hidden rounded-3xl bg-navy px-6 py-14 text-center sm:px-12">
+          <h2 className="type-h2 mx-auto max-w-xl text-balance text-white">
+            {title}
+          </h2>
+          {description ? (
+            <p className="type-lead mx-auto mt-4 max-w-xl text-pretty text-ondark">
+              {description}
+            </p>
+          ) : null}
+          {children ? (
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              {children}
+            </div>
+          ) : null}
+          {note ? (
+            <div className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-ondark-muted">
+              {note}
+            </div>
+          ) : null}
+        </div>
+      </Container>
+    </section>
   );
 }
 

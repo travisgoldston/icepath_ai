@@ -1,43 +1,36 @@
 import type { Metadata } from "next";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
-import WaitlistForm from "@/components/WaitlistForm";
-import {
-  Button,
-  Card,
-  PageHero,
-  Section,
-} from "@/components/ui";
-import { ANALYZER_URL } from "@/lib/site";
+import { ArrowRight, Check } from "lucide-react";
+import IntelligenceNotice from "@/components/IntelligenceNotice";
+import { AuditCta, Button, Card, PageHero, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Simple, honest pricing. A free one-time visibility snapshot, and Icepath Intelligence for ongoing monitoring — coming soon.",
+    "The website audit is free. Icepath Intelligence, the ongoing monitoring product, is proposed at $79 a month and is not for sale yet.",
   openGraph: {
     title: "Pricing | Icepath",
     description:
-      "A free visibility snapshot today, ongoing intelligence coming soon.",
+      "A free audit today. One proposed monthly price for monitoring, which is not open yet.",
     url: "https://icepath.ai/pricing",
     type: "website",
   },
 };
 
 const FREE_FEATURES = [
-  "One-time website audit",
-  "Basic SEO assessment",
-  "Website health overview",
-  "Limited recommendations",
-  "No ongoing monitoring",
+  "SEO Health and AI Readiness scores",
+  "On-page and technical checks",
+  "Plain-language findings",
+  "Fixes ordered by impact",
+  "Results on screen — nothing to install",
 ];
 
 const GROWTH_FEATURES = [
-  "Ongoing website analysis",
-  "Search performance insights",
+  "The same checks, repeated over time",
+  "Search performance over time",
   "Historical reporting",
-  "Competitor monitoring",
-  "Expanded AI visibility testing",
-  "Prioritized recommendations",
-  "Automated reports",
+  "Competitor monitoring from public signals",
+  "Broader AI visibility testing, with the sample size stated",
+  "Recommendations ordered by impact and effort",
 ];
 
 function FeatureList({
@@ -49,8 +42,8 @@ function FeatureList({
 }) {
   return (
     <ul className="space-y-3">
-      {features.map((f) => (
-        <li key={f} className="flex items-start gap-3">
+      {features.map((feature) => (
+        <li key={feature} className="flex items-start gap-3">
           <Check
             className={`mt-0.5 h-4 w-4 shrink-0 ${tone === "dark" ? "text-brand" : "text-glacier"}`}
             aria-hidden="true"
@@ -58,7 +51,7 @@ function FeatureList({
           <span
             className={`text-sm leading-relaxed ${tone === "dark" ? "text-ondark" : "text-body"}`}
           >
-            {f}
+            {feature}
           </span>
         </li>
       ))}
@@ -71,34 +64,27 @@ export default function PricingPage() {
     <>
       <PageHero
         eyebrow="Pricing"
-        title="Honest pricing. No surprises."
-        description="Start free with a one-time snapshot of where your business stands. Ongoing monitoring comes next — at one plain price."
+        title="A free audit. One price when monitoring launches."
+        description="Start with a one-time look at a public page. Ongoing monitoring has a single proposed monthly price — and it is not for sale yet."
       >
-        <div className="mx-auto mt-12 grid max-w-4xl gap-4 md:grid-cols-2">
+        <div className="mx-auto mt-12 grid max-w-4xl gap-4 text-left md:grid-cols-2">
           <Card className="flex flex-col p-7">
-            <h2 className="text-lg font-semibold text-navy">
-              Visibility Snapshot
-            </h2>
+            <h2 className="text-lg font-semibold text-navy">Free audit</h2>
             <p className="mt-1 text-sm text-muted">
-              A one-time look at where you stand.
+              One scan of a public page. No monitoring and no account.
             </p>
             <p className="mt-5">
               <span className="text-4xl font-semibold tracking-tight text-navy">
                 $0
               </span>
-              <span className="ml-2 text-sm text-muted">one time</span>
             </p>
             <div className="mt-6 flex-1">
               <FeatureList features={FREE_FEATURES} />
             </div>
             <div className="mt-7">
-              <Button href={ANALYZER_URL} external className="w-full">
-                Run Your Free Audit on icepath.app
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
+              <AuditCta className="w-full" />
               <p className="mt-2 text-center text-xs leading-relaxed text-muted">
-                The free audit runs today on the live Icepath analyzer at
-                icepath.app.
+                Runs today at icepath.app. No email and no account.
               </p>
             </div>
           </Card>
@@ -113,7 +99,7 @@ export default function PricingPage() {
               </span>
             </div>
             <p className="mt-1 text-sm text-ondark">
-              Ongoing monitoring and reporting.
+              Ongoing monitoring for owners who want the picture kept current.
             </p>
             <p className="mt-5">
               <span className="text-4xl font-semibold tracking-tight text-white">
@@ -122,36 +108,44 @@ export default function PricingPage() {
               <span className="ml-2 text-sm text-ondark">/ month</span>
             </p>
             <p className="mt-1 text-xs text-ondark-muted">
-              Proposed price. Final pricing may change before launch.
+              Proposed price. It may change before launch. No payment is
+              accepted today.
             </p>
             <div className="mt-6 flex-1">
               <FeatureList features={GROWTH_FEATURES} tone="dark" />
             </div>
             <div className="mt-7">
-              <WaitlistForm dark />
+              <IntelligenceNotice dark />
             </div>
           </Card>
         </div>
       </PageHero>
 
       <Section>
-        <div className="mx-auto max-w-4xl rounded-2xl border border-line bg-white p-6 shadow-card">
-          <h2 className="font-semibold text-navy">What is not ready yet</h2>
-          <p className="mt-2 text-sm leading-relaxed text-body">
-            Icepath Intelligence is under development. Ongoing monitoring,
-            competitor tracking, historical reporting, and expanded AI
-            visibility testing require backend work that is not finished.
-            Nothing on this page connects to Google Search Console, Google
-            Business Profile, Stripe, or any AI provider, and no payment
-            method is accepted. The free snapshot above is the only working
-            product today, and it runs on the live analyzer at icepath.app.
-          </p>
-          <p className="mt-3">
-            <Button href="/audit" variant="secondary">
-              See a sample audit
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          </p>
+        <div className="mx-auto grid max-w-4xl gap-10 md:grid-cols-2">
+          <div>
+            <h2 className="text-lg font-semibold text-navy">Available today</h2>
+            <p className="mt-2 text-sm leading-relaxed text-body">
+              The free audit scores one public page and shows SEO Health, AI
+              Readiness, and a prioritized list of fixes on screen. It runs
+              on the live analyzer at icepath.app.
+            </p>
+            <p className="mt-4">
+              <Button href="/audit" variant="secondary">
+                See a sample audit
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </p>
+          </div>
+          <div>
+            <h2 className="text-lg font-semibold text-navy">Still being built</h2>
+            <p className="mt-2 text-sm leading-relaxed text-body">
+              Ongoing monitoring, competitor tracking, historical reporting,
+              and broader AI visibility testing are not finished. This site
+              does not connect to Google Search Console, Google Business
+              Profile, Stripe, or any AI provider.
+            </p>
+          </div>
         </div>
       </Section>
     </>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { LogoLockup } from "./SiteHeader";
 import { Container } from "./ui";
 import {
@@ -22,34 +23,46 @@ function FooterColumn({
         {heading}
       </h2>
       <ul className="mt-4 space-y-2.5">
-        {links.map((link) =>
-          link.external ? (
+        {links.map((link) => {
+          const className =
+            "text-sm text-ondark transition-colors duration-200 hover:text-white";
+          if (link.external) {
+            return (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  className={`inline-flex items-center gap-1 ${className}`}
+                >
+                  {link.label}
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="sr-only"> on icepath.app</span>
+                </a>
+              </li>
+            );
+          }
+          if (link.href.includes("#")) {
+            return (
+              <li key={link.label}>
+                <a href={link.href} className={className}>
+                  {link.label}
+                </a>
+              </li>
+            );
+          }
+          return (
             <li key={link.label}>
-              <a
-                href={link.href}
-                className="text-sm text-ondark transition-colors duration-200 hover:text-white"
-              >
-                {link.label}
-              </a>
-            </li>
-          ) : (
-            <li key={link.label}>
-              <Link
-                href={link.href}
-                className="text-sm text-ondark transition-colors duration-200 hover:text-white"
-              >
+              <Link href={link.href} className={className}>
                 {link.label}
               </Link>
             </li>
-          ),
-        )}
+          );
+        })}
       </ul>
     </div>
   );
 }
 
 export default function SiteFooter() {
-  const year = COPYRIGHT_YEAR;
   return (
     <footer className="bg-navy text-ondark">
       <Container className="py-16 sm:py-20">
@@ -60,8 +73,8 @@ export default function SiteFooter() {
               {TAGLINE}
             </p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-ondark">
-              Practical software that helps small and midsize businesses
-              understand where they stand online and decide what to do next.
+              Practical software that helps businesses understand where they
+              stand online and decide what to do next.
             </p>
           </div>
           <FooterColumn heading="Product" links={FOOTER_PRODUCT_LINKS} />
@@ -69,14 +82,8 @@ export default function SiteFooter() {
           <FooterColumn heading="Resources" links={FOOTER_RESOURCE_LINKS} />
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <p>Copyright {year} Icepath. All rights reserved.</p>
-          <p>
-            Social profiles coming soon.{" "}
-            <span className="text-ondark-muted">
-              Follow along at icepath.ai for now.
-            </span>
-          </p>
+        <div className="mt-12 border-t border-white/10 pt-6 text-sm text-ondark-muted">
+          <p>© {COPYRIGHT_YEAR} Icepath. All rights reserved.</p>
         </div>
       </Container>
     </footer>

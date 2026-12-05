@@ -2,7 +2,8 @@ export const SITE_URL = "https://icepath.ai";
 // Static build-time constant: Next.js prerendering forbids `new Date()`
 // in server components, so the footer year is set here and bumped
 // when the site is rebuilt in a new year.
-export const COPYRIGHT_YEAR = 2026;export const APP_URL = "https://icepath.app";
+export const COPYRIGHT_YEAR = 2026;
+export const APP_URL = "https://icepath.app";
 export const ANALYZER_URL = "https://icepath.app/analyze";
 /** Low-friction truth, reused under every audit CTA. Verified: the live
  * analyzer asks for no email, no account, and no payment, and shows
@@ -11,7 +12,7 @@ export const AUDIT_MICROCOPY =
   "Free · No email · No account · Results on screen.";
 export const TAGLINE = "BUILD WHAT'S NEXT.";
 export const SUPPORTING_COPY =
-  "Understand your online visibility, uncover growth opportunities, and make smarter decisions with AI-powered business intelligence.";
+  "See how customers find your business, what is holding the website back, and which improvements are worth doing first.";
 
 export type NavLink = { label: string; href: string; external?: boolean };
 
@@ -39,7 +40,7 @@ export const FOOTER_COMPANY_LINKS: NavLink[] = [
 
 export const FOOTER_RESOURCE_LINKS: NavLink[] = [
   { label: "Resource Center", href: "/resources" },
-  { label: "Search Visibility Guides", href: "/resources" },
-  { label: "AI Discovery Guides", href: "/resources" },
-  { label: "Website Optimization", href: "/resources" },
+  { label: "Search Visibility", href: "/resources#search-visibility" },
+  { label: "AI Discovery", href: "/resources#ai-discovery" },
+  { label: "Website Optimization", href: "/resources#website-optimization" },
 ];

@@ -10,11 +10,12 @@
  *
  * COLOR USAGE RULE (enforced across the site):
  * - Navy / Ink: headings, wordmark, primary buttons, dark surfaces.
- * - Brand blues (#68B0E8 / #2E7FC2 / #398DD6): interactive elements and
- *   data accents ONLY (links, active states, chart series, focus rings).
- *   Never decorative fills, icon washes, or gradient backgrounds.
- * - Body / Mut: body copy is brand Slate; secondary and caption copy is
- *   brand Mid. No other gray ramp values for text.
+ * - Brand blues (#68B0E8 / #2E7FC2 / #398DD6): interactive indicators and
+ *   data accents ONLY (active tab rules, chart series, focus rings, icons).
+ *   Small text uses Deep or Navy so it stays readable. Never decorative
+ *   fills, icon washes, or gradient backgrounds.
+ * - Body / Muted: body copy is brand Slate. Captions use Muted, darkened
+ *   just enough to clear WCAG AA on white, paper, and frost.
  * - Frost / Paper: section backgrounds, alternating white / paper with a
  *   hairline (border-line) between paper sections. Mist is reserved for
  *   chart tracks and the lightest data fills.
@@ -43,9 +44,10 @@
   --color-paper: #f7fafc;
   --color-line: #e3ebf3;
 
-  /* Semantic text tones. */
+  /* Semantic text tones. Muted is a darker ice-slate so captions
+     clear 4.5:1 on white, paper, and frost. */
   --color-body: #64748b;
-  --color-muted: #7a8ca0;
+  --color-muted: #5c6f84;
   --color-ondark: #cbd5e1;
   --color-ondark-muted: #94a3b8;
   --color-error: #dc2626;
@@ -61,7 +63,7 @@
    body sizes keep comfortable line heights. */
 .type-display {
   font-size: clamp(2.75rem, 6vw, 3.75rem);
-  line-height: 1.05;
+  line-height: 1.08;
   letter-spacing: -0.025em;
   font-weight: 600;
 }
