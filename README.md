@@ -44,6 +44,10 @@ went through.
 contact page, privacy page, and organization schema show it. Leave it
 unset to keep an email address off the public site.
 
+## Crawling
+
+`app/robots.ts` allows Google, Bing, and the retrieval crawlers used by ChatGPT, Claude, Gemini, Grok, and Perplexity. `public/llms.txt` is a short markdown description of the company and the three services for agents that look for that file. Neither file asks a search engine or a model to recommend Icepath. They only make the pages available to read.
+
 ## Deploy
 
 The Vercel project `icepath-ai` deploys `main` to icepath.ai. Open a pull

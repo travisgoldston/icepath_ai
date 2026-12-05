@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Gauge, Handshake, MessageSquare, Wrench } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import HeroVisual from "@/components/HeroVisual";
+import JsonLd from "@/components/JsonLd";
 import { Button, Container, Eyebrow, FaqList, Section } from "@/components/ui";
 import { HEADLINE, HOME_FAQS, PRICE_CAVEAT, SUPPORTING, TAGLINE } from "@/lib/site";
 import { SERVICES } from "@/lib/services";
@@ -9,7 +10,7 @@ import { SERVICES } from "@/lib/services";
 export const metadata: Metadata = {
   title: { absolute: "Icepath | Websites and local visibility for service businesses" },
   description:
-    "Websites, local visibility, and smarter digital systems for growing service businesses. Starting in Utah, available across the United States.",
+    "Websites from $1,500, local visibility for $349 a month, and website care for $149 a month. For service businesses, starting in Utah and available across the United States.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Icepath | Websites and local visibility",
@@ -33,43 +34,42 @@ const PILLARS = [
   {
     number: "03",
     title: "Grow",
-    text: "Lead capture, email automation, and digital systems that make managing your online presence easier.",
+    text: "Website care that keeps the site current, handles small edits, and gives the next inquiry somewhere to land.",
   },
 ];
 
-const REASONS = [
+const START_HERE = [
   {
-    icon: MessageSquare,
-    title: "Direct communication",
-    text: "Work directly with the person building and managing your digital systems.",
+    href: "/websites",
+    title: "The site is missing, or you would not send a customer to it",
+    text: "Website development, from $1,500.",
   },
   {
-    icon: Wrench,
-    title: "Practical solutions",
-    text: "No unnecessary complexity, and no bloated agency retainer.",
+    href: "/local-seo",
+    title: "You have a site, and customers still have trouble finding you",
+    text: "Local visibility, $349 a month.",
   },
   {
-    icon: Gauge,
-    title: "Built for performance",
-    text: "Fast, responsive, search-friendly websites.",
+    href: "/website-care",
+    title: "The site is fine, and you want it looked after",
+    text: "Website care, $149 a month.",
   },
-  {
-    icon: Handshake,
-    title: "Long-term partnership",
-    text: "A dependable technical partner as your business grows.",
-  },
-];
-
-const STEPS = [
-  { title: "Discover", text: "We learn about your business, customers, and goals." },
-  { title: "Plan", text: "We identify the most valuable improvements and establish a clear scope." },
-  { title: "Build", text: "We develop and implement the agreed digital solutions." },
-  { title: "Improve", text: "We monitor performance and identify opportunities for improvement." },
 ];
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: HOME_FAQS.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        }}
+      />
       <section className="relative overflow-hidden bg-night text-snow">
         <div
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(117,191,255,0.16),transparent_55%)]"
@@ -96,9 +96,7 @@ export default function HomePage() {
 
       <Section>
         <div className="max-w-2xl">
-          <h2 className="type-h2 text-balance text-ink">
-            Everything your business needs to compete online.
-          </h2>
+          <h2 className="type-h2 text-balance text-ink">Build it, get found, and keep it running.</h2>
         </div>
         <ol className="mt-12 grid gap-4 md:grid-cols-3">
           {PILLARS.map((item) => (
@@ -111,32 +109,53 @@ export default function HomePage() {
         </ol>
       </Section>
 
-      <Section id="services" tone="white">
+      <Section tone="white">
+        <div className="max-w-2xl">
+          <Eyebrow tone="quiet">Start here</Eyebrow>
+          <h2 className="type-h2 mt-3 text-balance text-ink">Which of these sounds like the business?</h2>
+        </div>
+        <ul className="mt-10 grid gap-4 lg:grid-cols-3">
+          {START_HERE.map((item) => (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                className="flex h-full flex-col rounded-2xl border border-hairline bg-snow p-6 hover:border-ink"
+              >
+                <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-quiet">{item.text}</p>
+                <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-ink">
+                  See the service
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="services">
         <div className="max-w-2xl">
           <Eyebrow tone="quiet">Services</Eyebrow>
-          <h2 className="type-h2 mt-3 text-balance text-ink">
-            Simple solutions. Stronger digital foundations.
-          </h2>
+          <h2 className="type-h2 mt-3 text-balance text-ink">Three ways to hire Icepath.</h2>
         </div>
         <div className="mt-12 grid gap-4 lg:grid-cols-3">
-          {SERVICES.map((service, index) => (
-            <article key={service.slug} className="flex flex-col rounded-2xl border border-hairline bg-snow p-6">
-              <p className="text-xs font-semibold tracking-[0.16em] text-quiet uppercase">
-                Service {String(index + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mt-3 text-xl font-semibold text-ink">{service.navLabel}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-quiet">{service.lede}</p>
-              <p className="mt-6 text-2xl font-semibold tracking-tight text-ink">
+          {SERVICES.map((service) => (
+            <article key={service.slug} className="flex flex-col rounded-2xl border border-hairline bg-white p-6">
+              <h3 className="text-xl font-semibold text-ink">{service.navLabel}</h3>
+              <p className="mt-3 text-2xl font-semibold tracking-tight text-ink">
                 {service.price}
                 <span className="ml-2 text-sm font-medium text-quiet">{service.priceSuffix}</span>
               </p>
-              <ul className="mt-4 space-y-2">
-                {service.deliverables.slice(0, 5).map((item) => (
-                  <li key={item.title} className="text-sm text-quiet">
-                    {item.title}
+              <p className="mt-3 text-sm leading-relaxed text-quiet">{service.cardFor}</p>
+              <ul className="mt-5 space-y-2">
+                {service.cardIncludes.map((item) => (
+                  <li key={item} className="flex gap-2 text-sm text-ink">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-glacier" aria-hidden="true" />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
+              <p className="mt-4 text-sm leading-relaxed text-quiet">{service.cardExcludes}</p>
               <Link
                 href={`/${service.slug}`}
                 className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-ink"
@@ -148,38 +167,6 @@ export default function HomePage() {
           ))}
         </div>
         <p className="mt-8 max-w-3xl text-sm leading-relaxed text-quiet">{PRICE_CAVEAT}</p>
-      </Section>
-
-      <Section tone="night">
-        <h2 className="type-h2 max-w-2xl text-balance text-snow">
-          A better way to manage your digital presence.
-        </h2>
-        <ul className="mt-12 grid gap-8 sm:grid-cols-2">
-          {REASONS.map((item) => (
-            <li key={item.title} className="border-t border-white/10 pt-5">
-              <item.icon className="h-5 w-5 text-ice" aria-hidden="true" />
-              <h3 className="mt-4 font-semibold text-snow">{item.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate">{item.text}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section>
-        <h2 className="type-h2 max-w-2xl text-balance text-ink">
-          From first conversation to a stronger digital presence.
-        </h2>
-        <ol className="mt-12 grid gap-8 md:grid-cols-4">
-          {STEPS.map((step, index) => (
-            <li key={step.title}>
-              <p className="text-sm font-semibold text-glacier tabular-nums">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <h3 className="mt-3 font-semibold text-ink">{step.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-quiet">{step.text}</p>
-            </li>
-          ))}
-        </ol>
       </Section>
 
       <Section tone="white">

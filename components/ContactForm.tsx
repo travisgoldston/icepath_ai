@@ -32,7 +32,11 @@ function serviceFromQuery(value: string | null): InquiryService | "" {
 
 export default function ContactForm() {
   const params = useSearchParams();
-  const preset = serviceFromQuery(params.get("service"));
+  const serviceQuery = params.get("service") ?? "";
+  return <InquiryForm key={serviceQuery} preset={serviceFromQuery(serviceQuery)} />;
+}
+
+function InquiryForm({ preset }: { preset: InquiryService | "" }) {
   const [fields, setFields] = useState<InquiryInput>({ ...EMPTY, service: preset });
   const [errors, setErrors] = useState<Partial<Record<keyof InquiryInput, string>>>({});
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");

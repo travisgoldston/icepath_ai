@@ -94,17 +94,21 @@ export default function SiteHeader() {
             {servicesOpen ? (
               <div
                 id="services-menu"
-                className="absolute top-full left-0 mt-2 w-64 rounded-xl border border-white/10 bg-panel p-2 shadow-card"
+                className="absolute top-full left-0 mt-2 w-80 rounded-xl border border-white/10 bg-panel p-2 shadow-card"
               >
                 {SERVICE_LINKS.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
                     aria-current={isCurrent(link.href, pathname) ? "page" : undefined}
-                    className="block rounded-lg px-3 py-2.5 text-sm text-snow hover:bg-white/5"
+                    className="block rounded-lg px-3 py-2.5 hover:bg-white/5"
                     onClick={() => setServicesPath(null)}
                   >
-                    {link.label}
+                    <span className="flex items-baseline justify-between gap-3">
+                      <span className="text-sm font-medium text-snow">{link.label}</span>
+                      <span className="shrink-0 text-xs text-ice">{link.price}</span>
+                    </span>
+                    <span className="mt-1 block text-xs leading-relaxed text-slate">{link.summary}</span>
                   </Link>
                 ))}
               </div>
@@ -161,10 +165,14 @@ export default function SiteHeader() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="block rounded-lg px-3 py-2.5 text-base text-snow"
+                  className="block rounded-lg px-3 py-2.5"
                   onClick={() => setMenuPath(null)}
                 >
-                  {link.label}
+                  <span className="flex items-baseline justify-between gap-3">
+                    <span className="text-base text-snow">{link.label}</span>
+                    <span className="shrink-0 text-xs text-ice">{link.price}</span>
+                  </span>
+                  <span className="mt-0.5 block text-sm leading-relaxed text-slate">{link.summary}</span>
                 </Link>
               </li>
             ))}

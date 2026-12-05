@@ -1,13 +1,8 @@
 import Link from "next/link";
+import AiAssistants from "./AiAssistants";
 import Logo from "./Logo";
 import { Container } from "./ui";
-import {
-  COPYRIGHT_YEAR,
-  LEGAL_NAME,
-  SERVICE_LINKS,
-  TAGLINE,
-  publicContactEmail,
-} from "@/lib/site";
+import { COPYRIGHT_YEAR, SERVICE_LINKS, TAGLINE, publicContactEmail } from "@/lib/site";
 
 export default function SiteFooter() {
   const email = publicContactEmail();
@@ -19,7 +14,7 @@ export default function SiteFooter() {
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-snow">{TAGLINE}</p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed">
-              Websites, local visibility, and digital systems for service businesses.
+              Websites, local visibility, and website care for service businesses.
             </p>
           </div>
           <div>
@@ -71,11 +66,9 @@ export default function SiteFooter() {
             </ul>
           </div>
         </div>
-        <div className="mt-12 border-t border-white/10 pt-6 text-sm">
-          <p>
-            © {COPYRIGHT_YEAR} {LEGAL_NAME}. All rights reserved.
-          </p>
-          <p className="mt-1">Icepath is the brand. {LEGAL_NAME} is the company behind it.</p>
+        <AiAssistants />
+        <div className="mt-8 text-sm">
+          <p>© {COPYRIGHT_YEAR} Icepath</p>
         </div>
       </Container>
     </footer>

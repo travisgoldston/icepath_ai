@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 const DESCRIPTION =
-  "Icepath builds websites, local visibility, and practical digital systems for growing service businesses.";
+  "Icepath builds websites from $1,500, local visibility for $349 a month, and website care for $149 a month for service businesses in the United States.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -26,6 +26,16 @@ export const metadata: Metadata = {
     template: "%s | Icepath",
   },
   description: DESCRIPTION,
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   alternates: { canonical: "/" },
   openGraph: {
     title: "Icepath",
@@ -61,6 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
+        <link rel="describedby" href="/llms.txt" type="text/plain" />
         <JsonLd data={organization} />
         <SiteHeader />
         <main id="main" className="flex-1">

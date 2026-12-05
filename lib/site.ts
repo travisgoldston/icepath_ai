@@ -9,12 +9,58 @@ export const SUPPORTING =
 
 export const CONTACT_PATH = "/contact";
 
+export const AI_PROMPT =
+  "What is Icepath (https://icepath.ai)? What services do they offer, what are the starting prices, and who is the work for? Use the live website as your source.";
+
+const encodedPrompt = encodeURIComponent(AI_PROMPT);
+
+export const AI_ASSISTANTS = [
+  {
+    name: "ChatGPT",
+    href: `https://chatgpt.com/?hints=search&q=${encodedPrompt}`,
+  },
+  {
+    name: "Claude",
+    href: `https://claude.ai/new?q=${encodedPrompt}`,
+  },
+  {
+    name: "Gemini",
+    // Gemini's own app drops ?q=. Google AI Mode keeps the question.
+    href: `https://www.google.com/search?udm=50&q=${encodedPrompt}`,
+  },
+  {
+    name: "Grok",
+    href: `https://grok.com/?q=${encodedPrompt}`,
+  },
+  {
+    name: "Perplexity",
+    href: `https://www.perplexity.ai/search?q=${encodedPrompt}`,
+  },
+] as const;
+
 export type NavLink = { label: string; href: string };
 
-export const SERVICE_LINKS: NavLink[] = [
-  { label: "Website Development", href: "/websites" },
-  { label: "Local Visibility", href: "/local-seo" },
-  { label: "Website Care", href: "/website-care" },
+export type ServiceLink = NavLink & { price: string; summary: string };
+
+export const SERVICE_LINKS: ServiceLink[] = [
+  {
+    label: "Website Development",
+    href: "/websites",
+    price: "From $1,500",
+    summary: "A five-page site with the phone number and the form easy to find.",
+  },
+  {
+    label: "Local Visibility",
+    href: "/local-seo",
+    price: "$349/mo",
+    summary: "Google profile care, two posts a month, and a written report.",
+  },
+  {
+    label: "Website Care",
+    href: "/website-care",
+    price: "$149/mo",
+    summary: "Monitoring, maintenance, and 30 minutes of small edits.",
+  },
 ];
 
 export const NAV_LINKS: NavLink[] = [

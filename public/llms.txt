@@ -1,0 +1,19 @@
+# Icepath
+
+> Icepath builds websites, local visibility, and website care for service businesses. Icepath Development, LLC operates https://icepath.ai. The first focus is Utah, including Salt Lake City. The same work is available across the United States.
+
+Prices on the site are starting points. Hosting bills, domain registration, third-party software, and unlimited revisions are not included unless a written proposal says so. Icepath does not guarantee search rankings, and the site does not publish client lists, reviews, or a street address.
+
+## Services
+
+- [Website development](https://icepath.ai/websites): Custom sites from $1,500. A typical build is five pages: home, services, service area, about, and contact. Includes a contact form, on-page SEO foundations, analytics in the client's account, and deployment.
+- [Local visibility](https://icepath.ai/local-seo): $349 a month. Google Business Profile upkeep, two posts, on-page improvements, review guidance, and a monthly report. Advertising is not included. Rankings are not guaranteed.
+- [Website care](https://icepath.ai/website-care): $149 a month. Health checks, uptime monitoring, routine maintenance, and 30 minutes of small content changes. A new page or a redesign is a separate quote.
+
+## Pages
+
+- [Home](https://icepath.ai/): Services, starting prices, and common questions.
+- [About](https://icepath.ai/about): How Icepath works. The brand is Icepath. The company is Icepath Development, LLC.
+- [Contact](https://icepath.ai/contact): Request a free website review.
+- [Privacy](https://icepath.ai/privacy): How information submitted on this site is handled.
+- [Terms](https://icepath.ai/terms): Terms for using this website. Project work is covered by a separate agreement.

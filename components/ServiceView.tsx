@@ -9,6 +9,17 @@ export default function ServiceView({ service }: { service: ServiceContent }) {
   return (
     <>
       <JsonLd data={serviceJsonLd(service)} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: service.faqs.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: { "@type": "Answer", text: item.a },
+          })),
+        }}
+      />
       <section className="bg-night text-snow">
         <Container className="py-20 sm:py-24">
           <div className="max-w-3xl">
@@ -26,6 +37,31 @@ export default function ServiceView({ service }: { service: ServiceContent }) {
           </div>
         </Container>
       </section>
+
+      <Section>
+        <div className="max-w-3xl">
+          <h2 className="type-h2 text-ink">{service.concrete.title}</h2>
+          <p className="mt-4 leading-relaxed text-quiet">{service.concrete.intro}</p>
+        </div>
+        <ol className="mt-10 grid gap-4 sm:grid-cols-2">
+          {service.concrete.items.map((item, index) => (
+            <li
+              key={item.title}
+              className={`rounded-2xl border p-5 ${
+                item.separate ? "border-ink bg-night text-snow" : "border-hairline bg-white"
+              }`}
+            >
+              <p className={`text-sm font-semibold tabular-nums ${item.separate ? "text-ice" : "text-glacier"}`}>
+                {item.separate ? "Outside the plan" : String(index + 1).padStart(2, "0")}
+              </p>
+              <h3 className={`mt-3 font-semibold ${item.separate ? "text-snow" : "text-ink"}`}>{item.title}</h3>
+              <p className={`mt-2 text-sm leading-relaxed ${item.separate ? "text-slate" : "text-quiet"}`}>
+                {item.text}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </Section>
 
       <Section>
         <div className="max-w-3xl">

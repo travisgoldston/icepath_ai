@@ -1,8 +1,27 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import ContactForm from "@/components/ContactForm";
 import { Container, Eyebrow } from "@/components/ui";
 import { publicContactEmail } from "@/lib/site";
+
+const CHOICES = [
+  {
+    href: "/contact?service=websites",
+    title: "The site is missing, or you would not send a customer to it",
+    detail: "Website development, from $1,500",
+  },
+  {
+    href: "/contact?service=local-seo",
+    title: "You have a site, and customers still have trouble finding you",
+    detail: "Local visibility, $349 a month",
+  },
+  {
+    href: "/contact?service=website-care",
+    title: "The site is fine, and you want it looked after",
+    detail: "Website care, $149 a month",
+  },
+];
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -30,10 +49,18 @@ export default function ContactPage() {
               Tell us about the business, the site you have, and what you want to be easier.
               If the work is a fit, the next step is a conversation about scope and price.
             </p>
-            <ul className="mt-8 space-y-3 text-sm leading-relaxed text-quiet">
-              <li>Website projects start at $1,500.</li>
-              <li>Local visibility is $349 a month.</li>
-              <li>Website care is $149 a month.</li>
+            <ul className="mt-8 space-y-3">
+              {CHOICES.map((choice) => (
+                <li key={choice.href}>
+                  <Link
+                    href={choice.href}
+                    className="block rounded-xl border border-hairline bg-white px-4 py-3 hover:border-ink"
+                  >
+                    <span className="block text-sm font-semibold text-ink">{choice.detail}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-quiet">{choice.title}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
             {email ? (
               <p className="mt-8 text-sm text-quiet">

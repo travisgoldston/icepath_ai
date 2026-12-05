@@ -12,6 +12,14 @@ export type ServiceContent = {
   price: string;
   priceSuffix: string;
   priceDetail: string;
+  cardFor: string;
+  cardIncludes: string[];
+  cardExcludes: string;
+  concrete: {
+    title: string;
+    intro: string;
+    items: { title: string; text: string; separate?: boolean }[];
+  };
   explanation: string[];
   deliverables: { title: string; text: string }[];
   audience: string[];
@@ -36,6 +44,24 @@ export const SERVICES: ServiceContent[] = [
     priceSuffix: "starting price",
     priceDetail:
       "A five-page site for a service business. Extra pages, photography, and custom tools are quoted separately.",
+    cardFor: "The site is missing, or you would not send a customer to the one you have.",
+    cardIncludes: [
+      "A custom site of up to five pages",
+      "Phone number and contact form, built for a phone",
+      "On-page SEO foundations and deployment",
+    ],
+    cardExcludes: "Hosting, the domain, and unlimited revisions are outside this price.",
+    concrete: {
+      title: "A typical build is five pages",
+      intro: "This is the starting scope. Extra pages are written into the proposal before they are added.",
+      items: [
+        { title: "Home", text: "What you do, where you work, and how to call." },
+        { title: "Services", text: "The jobs you want, in the words a customer uses." },
+        { title: "Service area", text: "The cities and neighborhoods you actually cover." },
+        { title: "About", text: "Who shows up, without a manufactured company history." },
+        { title: "Contact", text: "A phone number and a form that asks for the right details." },
+      ],
+    },
     explanation: [
       "Most local service sites fail in ordinary ways. The phone number is hard to find, the services are vague, and the page is slow on a phone in a truck. Icepath builds a site that explains the work, shows the service area, and gives a visitor one clear way to ask for help.",
       "The starting project is deliberately small: up to five core pages, designed and written around how your customers actually choose a contractor. It is not a template with your logo dropped in, and it is not an open-ended agency engagement.",
@@ -141,6 +167,24 @@ export const SERVICES: ServiceContent[] = [
     priceSuffix: "per month",
     priceDetail:
       "A defined monthly scope. It does not include ads, and it does not promise a position on the map.",
+    cardFor: "You already have a site and a Google listing, and both need someone on them every month.",
+    cardIncludes: [
+      "Google Business Profile upkeep",
+      "Two posts each month",
+      "A short report of what was done",
+    ],
+    cardExcludes: "Ads are not included, and a map position is not guaranteed.",
+    concrete: {
+      title: "The monthly checklist",
+      intro: "The fee covers these tasks. It does not cover a promise about where you rank.",
+      items: [
+        { title: "Profile", text: "Categories, services, hours, and photos checked against the real business." },
+        { title: "Two posts", text: "Written around services you actually offer." },
+        { title: "Pages", text: "Titles and service copy brought in line with the listing." },
+        { title: "Reviews", text: "A simple way to ask recent customers, and how to reply." },
+        { title: "Report", text: "What changed, what was posted, and what is still open." },
+      ],
+    },
     explanation: [
       "For a plumber, a roofer, or an HVAC company, the Google listing is often the first thing a customer sees. Hours, categories, services, and photos go stale, and the website does not match the listing. Local visibility is the monthly work of keeping those pieces accurate and useful.",
       "Icepath does not sell rankings. Search results move, competitors change, and no honest vendor can promise the map pack. What you get is consistent work on the profile and the pages, plus a report that says what was done.",
@@ -242,6 +286,27 @@ export const SERVICES: ServiceContent[] = [
     priceSuffix: "per month",
     priceDetail:
       "A care plan for a site that already exists. New pages and redesigns are separate projects.",
+    cardFor: "The site is in good shape, and you want someone else to watch it and make small edits.",
+    cardIncludes: [
+      "Health checks and uptime monitoring",
+      "Routine maintenance",
+      "30 minutes of small content changes",
+    ],
+    cardExcludes: "A new page, a redesign, and the hosting bill are a separate quote.",
+    concrete: {
+      title: "What the 30 minutes covers",
+      intro: "Three ordinary edits fit the month. One kind of request does not.",
+      items: [
+        { title: "Hours", text: "Holiday hours or a new closing time on a page that already exists." },
+        { title: "A photo", text: "Swap an image you provide." },
+        { title: "A paragraph", text: "Edit or add a sentence on a current page." },
+        {
+          title: "A separate quote",
+          text: "A new service page, a redesign, or a new feature.",
+          separate: true,
+        },
+      ],
+    },
     explanation: [
       "A website that launched cleanly still needs someone to notice when a form breaks, a certificate lapses, or a seasonal phone number is wrong. Website care is that attention, on a small fixed plan.",
       "Thirty minutes a month covers the edits owners actually ask for: a new sentence, a swapped photo you provide, updated hours. It is not a bucket of design time, and unused minutes are not a bank of future projects.",
