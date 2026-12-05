@@ -18,23 +18,28 @@ export const AI_ASSISTANTS = [
   {
     name: "ChatGPT",
     href: `https://chatgpt.com/?hints=search&q=${encodedPrompt}`,
+    icon: "/ai/chatgpt.png",
   },
   {
     name: "Claude",
     href: `https://claude.ai/new?q=${encodedPrompt}`,
+    icon: "/ai/claude.png",
   },
   {
     name: "Gemini",
     // Gemini's own app drops ?q=. Google AI Mode keeps the question.
     href: `https://www.google.com/search?udm=50&q=${encodedPrompt}`,
+    icon: "/ai/gemini.png",
   },
   {
     name: "Grok",
     href: `https://grok.com/?q=${encodedPrompt}`,
+    icon: "/ai/grok.png",
   },
   {
     name: "Perplexity",
     href: `https://www.perplexity.ai/search?q=${encodedPrompt}`,
+    icon: "/ai/perplexity.png",
   },
 ] as const;
 
@@ -146,8 +151,8 @@ export const HOME_FAQS = [
     a: "Yes. Website care is $149 a month for monitoring, routine maintenance, and 30 minutes of small content changes. Local visibility is $349 a month. Neither plan is an unlimited retainer.",
   },
   {
-    q: "Do you work with businesses outside Utah?",
-    a: "Yes. The first focus is established service businesses in Utah, including the Salt Lake City area. The same work is available to businesses anywhere in the United States.",
+    q: "Who do you work with?",
+    a: "Small business owners who don't have a marketing budget. Where the business is located doesn't decide whether we can work together.",
   },
   {
     q: "Can services be customized?",

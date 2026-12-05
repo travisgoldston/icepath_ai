@@ -14,7 +14,7 @@ export default function SiteFooter() {
             <Logo />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-snow">{TAGLINE}</p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed">
-              Websites, local visibility, and website care for service businesses.
+              Websites, local visibility, and website care for small businesses.
             </p>
           </div>
           <div>

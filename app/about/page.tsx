@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "About | Icepath",
     description:
-      "A small, independently operated digital partner for service businesses. The brand is Icepath. The company is Icepath Development, LLC.",
+      "A small, independently operated digital partner for small business owners who don't have a marketing budget. The brand is Icepath. The company is Icepath Development, LLC.",
     url: "https://icepath.ai/about",
     type: "website",
   },
@@ -45,7 +45,7 @@ export default function AboutPage() {
             <h1 className="type-h1 mt-4 text-balance">A clearer digital foundation, without the agency.</h1>
             <p className="type-lead mt-5 text-slate">
               Icepath is a small, independently operated digital development company. The work is
-              websites, local visibility, and the systems that keep a service business easy to
+              websites, local visibility, and the systems that keep a small business easy to
               find and easy to contact.
             </p>
           </div>
@@ -55,14 +55,13 @@ export default function AboutPage() {
       <Section>
         <div className="max-w-3xl">
           <p className="leading-relaxed text-quiet">
-            Service businesses do not need a large marketing department to have a site that holds
+            Small business owners do not need a marketing department to have a site that holds
             up and a Google listing that is accurate. They need someone technical who will say
             what is included, do that work, and leave the accounts in the owner&apos;s name.
           </p>
           <p className="mt-4 leading-relaxed text-quiet">
-            That is the practice. The first focus is established local companies in Utah,
-            especially around Salt Lake City: trades, home services, and specialty contractors.
-            The same scope is available anywhere in the United States.
+            That is who the work is for: owners who don&apos;t have a marketing budget. Where the
+            business is located doesn&apos;t change the scope.
           </p>
           <p className="mt-4 leading-relaxed text-quiet">
             Icepath is the name on the work. {LEGAL_NAME} is the company that contracts it. The

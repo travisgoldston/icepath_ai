@@ -8,9 +8,9 @@ import { HEADLINE, HOME_FAQS, PRICE_CAVEAT, SUPPORTING, TAGLINE } from "@/lib/si
 import { SERVICES } from "@/lib/services";
 
 export const metadata: Metadata = {
-  title: { absolute: "Icepath | Websites and local visibility for service businesses" },
+  title: { absolute: "Icepath | Websites and local visibility for small businesses" },
   description:
-    "Websites from $1,500, local visibility for $349 a month, and website care for $149 a month. For service businesses, starting in Utah and available across the United States.",
+    "Websites from $1,500, local visibility for $349 a month, and website care for $149 a month. For small business owners who don't have a marketing budget.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "Icepath | Websites and local visibility",

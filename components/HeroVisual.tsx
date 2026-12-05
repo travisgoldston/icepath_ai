@@ -22,13 +22,13 @@ export default function HeroVisual() {
           <div className="mt-5 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
             <div>
               <p className="text-xl font-semibold tracking-tight text-snow">
-                Heating and cooling for homes in Salt Lake.
+                Heating and cooling, explained clearly.
               </p>
               <p className="mt-2 text-sm leading-relaxed text-slate">
-                Repair, replacement, and maintenance. Serving Salt Lake and Utah County.
+                Repair, replacement, and maintenance. The towns you cover are named on the page.
               </p>
-              <p className="mt-4 text-sm font-semibold text-snow">(801) 555-0142</p>
-              <p className="mt-3 text-xs text-slate">Service area · Salt Lake and Utah County</p>
+              <p className="mt-4 text-sm font-semibold text-snow">(555) 010-0142</p>
+              <p className="mt-3 text-xs text-slate">Service area · Named on the page</p>
             </div>
             <div className="rounded-xl border border-white/10 bg-night/60 p-3">
               <p className="text-xs font-semibold text-snow">Request service</p>

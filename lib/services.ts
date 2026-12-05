@@ -36,14 +36,14 @@ export const SERVICES: ServiceContent[] = [
     navLabel: "Website Development",
     metaTitle: "Website Development for Small Businesses",
     metaDescription:
-      "Custom websites for service businesses, starting at $1,500. Mobile-first pages, lead capture, on-page SEO foundations, and deployment. Scope is confirmed before work begins.",
+      "Custom websites for small businesses, starting at $1,500. Mobile-first pages, lead capture, on-page SEO foundations, and deployment. Scope is confirmed before work begins.",
     eyebrow: "Website development",
     title: "A website that makes the next step obvious.",
     lede: "Modern, fast, responsive websites designed around your business and the customers who need to trust you enough to call.",
     price: "$1,500",
     priceSuffix: "starting price",
     priceDetail:
-      "A five-page site for a service business. Extra pages, photography, and custom tools are quoted separately.",
+      "A five-page site for a small business. Extra pages, photography, and custom tools are quoted separately.",
     cardFor: "The site is missing, or you would not send a customer to the one you have.",
     cardIncludes: [
       "A custom site of up to five pages",
@@ -97,9 +97,9 @@ export const SERVICES: ServiceContent[] = [
       },
     ],
     audience: [
-      "HVAC, plumbing, electrical, roofing, landscaping, garage door, cleaning, and other trade businesses that are tired of a site they are embarrassed to send.",
+      "Small business owners who are tired of a site they would not send a customer, and who don't have a marketing budget for an agency.",
       "Owners who want a defined project with a written scope, not a retainer that never ends.",
-      "Companies in the Salt Lake City area and across the United States.",
+      "Businesses in any city. Location doesn't decide whether the project is a fit.",
     ],
     benefits: [
       {
@@ -159,7 +159,7 @@ export const SERVICES: ServiceContent[] = [
     navLabel: "Local Visibility",
     metaTitle: "Local SEO and Google Business Profile",
     metaDescription:
-      "Monthly local visibility for service businesses, $349 a month. Google Business Profile upkeep, two posts, on-page improvements, and a monthly report. No ranking guarantees.",
+      "Monthly local visibility for small businesses, $349 a month. Google Business Profile upkeep, two posts, on-page improvements, and a monthly report. No ranking guarantees.",
     eyebrow: "Local visibility",
     title: "Make the business easier to find.",
     lede: "Google Business Profile care and on-page improvements for service companies that depend on nearby customers.",
@@ -186,7 +186,7 @@ export const SERVICES: ServiceContent[] = [
       ],
     },
     explanation: [
-      "For a plumber, a roofer, or an HVAC company, the Google listing is often the first thing a customer sees. Hours, categories, services, and photos go stale, and the website does not match the listing. Local visibility is the monthly work of keeping those pieces accurate and useful.",
+      "For a small business, the Google listing is often the first thing a customer sees. Hours, categories, services, and photos go stale, and the website does not match the listing. Local visibility is the monthly work of keeping those pieces accurate and useful.",
       "Icepath does not sell rankings. Search results move, competitors change, and no honest vendor can promise the map pack. What you get is consistent work on the profile and the pages, plus a report that says what was done.",
     ],
     deliverables: [
@@ -218,7 +218,7 @@ export const SERVICES: ServiceContent[] = [
     audience: [
       "Service businesses that already have a website and a Google listing, and want both looked after every month.",
       "Owners who have been pitched guaranteed first-place rankings and want the work described instead.",
-      "Companies based in Utah, including Salt Lake City, and service businesses elsewhere in the United States.",
+      "Owners anywhere. The business does not have to be in a particular city.",
     ],
     benefits: [
       {
@@ -258,8 +258,8 @@ export const SERVICES: ServiceContent[] = [
         a: "No. Rankings depend on Google, your market, and your competitors. The service is the maintenance, the posts, the on-page work, and a report. Anyone who guarantees a map position is selling something this plan is not.",
       },
       {
-        q: "Do I have to be in Utah?",
-        a: "No. Utah, and the Salt Lake City area in particular, is where the work is focused first. Businesses anywhere in the United States can hire the same monthly scope.",
+        q: "Does the business have to be in a particular city?",
+        a: "No. The plan looks after the listing and pages for that business, wherever it is. Icepath doesn't limit the work to one city.",
       },
       {
         q: "Who owns the Google profile?",
@@ -427,10 +427,6 @@ export function serviceJsonLd(service: ServiceContent) {
       name: "Icepath",
       legalName: "Icepath Development, LLC",
       url: SITE_URL,
-    },
-    areaServed: {
-      "@type": "Country",
-      name: "United States",
     },
     offers: {
       "@type": "Offer",

@@ -17,7 +17,7 @@ const geistMono = Geist_Mono({
 });
 
 const DESCRIPTION =
-  "Icepath builds websites from $1,500, local visibility for $349 a month, and website care for $149 a month for service businesses in the United States.";
+  "Icepath builds websites from $1,500, local visibility for $349 a month, and website care for $149 a month for small business owners who don't have a marketing budget.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -64,7 +64,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     legalName: LEGAL_NAME,
     url: SITE_URL,
     description: DESCRIPTION,
-    areaServed: { "@type": "Country", name: "United States" },
     ...(email ? { email } : {}),
   };
 
